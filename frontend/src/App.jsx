@@ -158,13 +158,13 @@ export default function App() {
         categoria: 'moradia',
         turno: 'ambos',
         orcamento: 2000,
-        polo: 'Leste Botafogo',
+        polo: 'Centro & Universitário',
         prioridade: 'acesso',
         isLocal: true,
         deslocamento: 'onibus',
         tipo_espaco: 'apartamento_vazio',
       });
-      showToast('Exemplo: Lucas buscando apartamento vazio acessível.');
+      showToast('Exemplo: Lucas buscando apartamento vazio no Centro / Universitário.');
     }
     setFiltersOpen(false);
   };
@@ -230,6 +230,7 @@ export default function App() {
         <div className="hidden items-center gap-1 rounded-xl border border-[#A3D1C6] bg-[#A3D1C6]/20 p-0.5 md:flex">
           {[
             { id: 'todos', label: 'Todos' },
+            { id: 'Centro & Universitário', label: 'Centro & Univ.' },
             { id: 'Leste Botafogo', label: 'Leste Botafogo' },
             { id: 'Campus Samambaia', label: 'Samambaia' },
           ].map((p) => (
@@ -405,6 +406,7 @@ export default function App() {
                       className="w-full rounded-xl border border-[#A3D1C6] bg-white px-2.5 py-1.5 text-xs"
                     >
                       <option value="todos">Todos os Polos</option>
+                      <option value="Centro & Universitário">Centro &amp; Eixo Universitário</option>
                       <option value="Leste Botafogo">Leste da Marginal Botafogo</option>
                       <option value="Campus Samambaia">Região do Campus Samambaia</option>
                     </select>

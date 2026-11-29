@@ -158,13 +158,15 @@ export default function DetailDrawer({
   const rgLabel = rgPct >= 55 ? 'Atenção (prioridade local)' : rgPct >= 42 ? 'Moderado' : 'Controlado';
   const rgColor = rgPct >= 55 ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-[#3D8D7A] bg-[#B3D8A8]/25 border-[#B3D8A8]';
 
-  const gazetteKey = hex.bairro.includes('Vila Nova')
-    ? 'Vila Nova'
-    : hex.bairro.includes('Universitário')
-      ? 'Setor Leste Universitário'
-      : hex.polo === 'Campus Samambaia'
-        ? 'Samambaia'
-        : 'vazios urbanos';
+  const gazetteKey = hex.bairro.includes('Central')
+    ? 'Setor Central'
+    : hex.bairro.includes('Vila Nova')
+      ? 'Vila Nova'
+      : hex.bairro.includes('Universitário')
+        ? 'Setor Leste Universitário'
+        : hex.polo === 'Campus Samambaia'
+          ? 'Samambaia'
+          : 'vazios urbanos';
   const gazetteBucket = gazettes?.[gazetteKey] || gazettes?.['vazios urbanos'];
 
   const handleInterestSubmit = async (e, propertyId) => {

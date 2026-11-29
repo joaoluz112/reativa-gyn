@@ -28,7 +28,7 @@
   {
     "tipo": "imovel_ocioso",
     "bairro": "Setor Leste Universitário",
-    "polo": "Leste Botafogo",
+    "polo": "Centro & Universitário",
     "lat": -16.6761,
     "lon": -49.2422,
     "titulo": "Imóvel comercial fechado há +1 ano próximo à Praça Universitária",
@@ -76,5 +76,18 @@
     "autor": "Síndico / Morador local",
     "confirmacoes": 2,
     "status": "Não verificado"
+  },
+  {
+    "tipo": "apartamento_vazio",
+    "bairro": "Setor Central (Centro Histórico)",
+    "polo": "Centro & Universitário",
+    "lat": -16.6731,
+    "lon": -49.2562,
+    "titulo": "Andares superiores vazios em edifício na Av. Goiás / Rua 8",
+    "descricao": "Edifício bem localizado ao lado do Eixo Anhanguera com apartamentos e salas fechadas há anos — ótimo para retrofit habitacional.",
+    "estado_imovel": "Retrofit leve",
+    "autor": "Coletivo Centro Vivo",
+    "confirmacoes": 4,
+    "status": "Verificado"
   }
 ]

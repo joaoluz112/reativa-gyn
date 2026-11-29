@@ -29,30 +29,55 @@ GOIANIA_IBGE = "5208707"
 
 # Setores com bounding boxes validados via Nominatim (lat_min, lat_max, lon_min, lon_max)
 SECTORS = [
-    # Polo 1 — Leste da Marginal Botafogo
+    # Polo 1 — Centro & Eixo Universitário (Setor Central, Setor Leste Universitário, Setor Sul)
     {
-        "name": "Setor Leste Vila Nova",
-        "polo": "Leste Botafogo",
-        "center": (-16.6657, -49.2438),
-        "bbox": (-16.6726, -16.6585, -49.2531, -49.2344),
-        "pop_dens_est": 7800,   # hab/km2 (referência censitária estimada por setor urbano consolidado)
-        "renda_est": 2.9,       # salários mínimos
-        "vul_social": 0.48,
-        "delta_aluguel": 0.42,
-        "aluguel_m2": 32,
-        "destaque_urbano": "Infraestrutura consolidada a 5 min do Centro, com galpões e salas subutilizadas próximas à Marginal Botafogo.",
+        "name": "Setor Central (Centro Histórico)",
+        "polo": "Centro & Universitário",
+        "center": (-16.6749, -49.2582),
+        "bbox": (-16.6830, -16.6580, -49.2675, -49.2494),
+        "pop_dens_est": 8600,
+        "renda_est": 3.4,
+        "vul_social": 0.44,
+        "delta_aluguel": 0.38,
+        "aluguel_m2": 34,
+        "destaque_urbano": "Coração Art Déco de Goiânia (Av. Goiás, Praça Cívica, Eixo Anhanguera): máxima infraestrutura de transporte, mas forte ociosidade noturna e edifícios com andares vazios.",
     },
     {
         "name": "Setor Leste Universitário",
-        "polo": "Leste Botafogo",
-        "center": (-16.6770, -49.2439),
-        "bbox": (-16.6883, -16.6689, -49.2502, -49.2272),
+        "polo": "Centro & Universitário",
+        "center": (-16.6770, -49.2440),
+        "bbox": (-16.6883, -16.6689, -49.2535, -49.2272),
         "pop_dens_est": 9400,
         "renda_est": 3.8,
         "vul_social": 0.36,
         "delta_aluguel": 0.64,
         "aluguel_m2": 42,
-        "destaque_urbano": "Alta concentração universitária (UFG Praça Universitária e PUC) com forte fluxo diurno e ociosidade em quarteirões periféricos à noite.",
+        "destaque_urbano": "Polo universitário consolidado (UFG Praça Universitária e PUC Goiás) com intenso fluxo diurno, apartamentos ociosos e potencial para economia criativa e coliving.",
+    },
+    {
+        "name": "Setor Sul (Eixo Universitário)",
+        "polo": "Centro & Universitário",
+        "center": (-16.6885, -49.2515),
+        "bbox": (-16.6960, -16.6815, -49.2625, -49.2400),
+        "pop_dens_est": 7900,
+        "renda_est": 4.9,
+        "vul_social": 0.28,
+        "delta_aluguel": 0.56,
+        "aluguel_m2": 44,
+        "destaque_urbano": "Traçado orgânico arborizado entre a Praça Cívica, Rua 84 e áreas da PUC Goiás — alto conforto térmico e demanda por moradia e serviços de vizinhança.",
+    },
+    # Polo 2 — Leste da Marginal Botafogo
+    {
+        "name": "Setor Leste Vila Nova",
+        "polo": "Leste Botafogo",
+        "center": (-16.6657, -49.2438),
+        "bbox": (-16.6726, -16.6585, -49.2531, -49.2344),
+        "pop_dens_est": 7800,
+        "renda_est": 2.9,
+        "vul_social": 0.48,
+        "delta_aluguel": 0.42,
+        "aluguel_m2": 32,
+        "destaque_urbano": "Infraestrutura consolidada a 5 min do Centro, com galpões, lotes vagos e salas subutilizadas próximas à Marginal Botafogo.",
     },
     {
         "name": "Setor Negrão de Lima",
@@ -206,8 +231,8 @@ def haversine_m(lat1, lon1, lat2, lon2):
 
 
 def fetch_overpass():
-    # Unified bbox covering Polo 1 + Polo 2
-    bb = "-16.690,-49.298,-16.588,-49.208"
+    # Unified bbox covering Centro & Universitário + Leste Botafogo + Campus Samambaia
+    bb = "-16.697,-49.298,-16.588,-49.208"
     q = f"""[out:json][timeout:60];
 (
   nwr["amenity"]({bb});
@@ -304,7 +329,7 @@ def fetch_iphan():
 def fetch_querido_diario():
     print("[Querido Diário] Coletando atos recentes do Diário Oficial de Goiânia...", flush=True)
     url = "https://queridodiario.ok.org.br/api/gazettes"
-    terms = ["Vila Nova", "Setor Leste Universitário", "Samambaia", "vazios urbanos"]
+    terms = ["Vila Nova", "Setor Leste Universitário", "Setor Central", "Samambaia", "vazios urbanos"]
     out = {}
     for term in terms:
         try:
@@ -363,7 +388,7 @@ def generate_hex_centers():
     lon = -49.295
     while lon <= -49.212:
         lat_offset = (dlat_step / 2.0) if (col % 2 == 1) else 0.0
-        lat = -16.688 + lat_offset
+        lat = -16.696 + lat_offset
         while lat <= -16.590:
             # Verifica se o centro cai dentro (ou a até 250m) do bbox de algum setor-alvo
             best_sector = None
@@ -579,7 +604,7 @@ def build_hexagons(osm_elements, iphan_fc):
         "metadata": {
             "generated_at": datetime.now().isoformat(),
             "municipality": "Goiânia (IBGE 5208707)",
-            "polos": ["Leste Botafogo", "Campus Samambaia"],
+            "polos": ["Centro & Universitário", "Leste Botafogo", "Campus Samambaia"],
             "hex_count": len(hex_features),
             "osm_pois_parsed": len(pois),
             "osm_bus_stops": len(bus_stops),

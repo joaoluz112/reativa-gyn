@@ -9,8 +9,9 @@ import {
 } from 'lucide-react';
 
 const POLO_VIEWS = {
-  todos: { center: [-49.249, -16.642], zoom: 12.2 },
-  'Leste Botafogo': { center: [-49.242, -16.669], zoom: 13.6 },
+  todos: { center: [-49.252, -16.648], zoom: 12.0 },
+  'Centro & Universitário': { center: [-49.252, -16.678], zoom: 13.4 },
+  'Leste Botafogo': { center: [-49.243, -16.661], zoom: 13.8 },
   'Campus Samambaia': { center: [-49.256, -16.609], zoom: 13.1 },
 };
 
