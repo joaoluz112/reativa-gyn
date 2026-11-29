@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --brand-primary: #3D8D7A;
+  --brand-sage: #B3D8A8;
+  --brand-canvas: #FBFFF4;
+  --brand-mint: #A3D1C6;
+  --brand-ink: #163029;
+  --brand-muted: #4A665E;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--brand-canvas);
+  color: var(--brand-ink);
+  margin: 0;
+  overflow: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Custom subtle scrollbars matching the palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FBFFF4;
+}
+::-webkit-scrollbar-thumb {
+  background: #A3D1C6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3D8D7A;
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  border: 1px solid #A3D1C6 !important;
+  box-shadow: 0 4px 14px rgba(22, 48, 41, 0.08) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: #FBFFF4 !important;
+}
+
+.maplibregl-popup-content {
+  background: #FBFFF4 !important;
+  border: 1px solid #A3D1C6 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 25px rgba(22, 48, 41, 0.14) !important;
+  padding: 12px 14px !important;
+  color: #163029 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #FBFFF4 !important;
+}

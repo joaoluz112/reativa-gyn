@@ -1,0 +1,2733 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-2451",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2072,
+                -16.586,
+                0
+              ],
+              [
+                -49.2025,
+                -16.5828,
+                0
+              ],
+              [
+                -49.2025,
+                -16.5829,
+                0
+              ],
+              [
+                -49.2021,
+                -16.583,
+                0
+              ],
+              [
+                -49.202,
+                -16.5831,
+                0
+              ],
+              [
+                -49.2016,
+                -16.5832,
+                0
+              ],
+              [
+                -49.2016,
+                -16.5832,
+                0
+              ],
+              [
+                -49.2014,
+                -16.5832,
+                0
+              ],
+              [
+                -49.2009,
+                -16.5835,
+                0
+              ],
+              [
+                -49.2014,
+                -16.5849,
+                0
+              ],
+              [
+                -49.2043,
+                -16.5851,
+                0
+              ],
+              [
+                -49.204,
+                -16.5871,
+                0
+              ],
+              [
+                -49.2056,
+                -16.589,
+                0
+              ],
+              [
+                -49.2072,
+                -16.5873,
+                0
+              ],
+              [
+                -49.2072,
+                -16.586,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 53952,
+        "identificacao_bem": "Vale dos Sonhos V",
+        "co_iphan": "GO5208707BAST00011",
+        "no_logradouro": null,
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 41,
+        "ds_classificacao": "Pré-colonial",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "sintese_bem": "Vale dos Sonhos V, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Arqueológico, do tipo Sítio pré-colonial, a céu aberto, está inserido em área de média vertente, O sítio encontra-se  em superfície e sub, com artefatos dispostos em grande densidade perfazendo 17.71 hectares da ADA.\r\nSÍTIO A CÉU ABERTO, UNICOMPONENCIAL, PRÉ-COLONIAL, COM VESTÍGIOS CERÂMICOS, DE MÉDIA VERTENTE E SUAVE DECLIVIDADE, NA BACIA DO RIO MEIA PONTE,  400 METROS LINEARES DO CÓRREGO BÁLSAMO (ALTIMETRIAS VARIANDO ENTRE 801 E 782 M.  ENCONTRA-SE NO MUNICÍPIO DE GOIÂNIA GOIÁS/GO, O SOLO É DO TIPO LATOSSOLO VERMELHO ÁCRICO, APRESENTANDO CORES VERMELHAS ACENTUADAS. ATUALMENTE A ZONA DO POLÍGONO ALVO DESTE SÍTIO APRESENTA APENAS VEGETAÇÃO RASTEIRA E SECA. TRATA-SE DE UM SÍTIO ARQUEOLÓGICO PRÉ-COLONIAL, CERÂMICO A CÉU ABERTO, DA TRADIÇÃO ARATU, COM GRANDES DIMENSÕES E GRANDE DISPERSÃO DE ARTEFATOS EM SUPERFÍCIE, ONDE A CULTURA MATERIAL ENCONTRA-SE A DISPOSIÇÃO SOB OBSERVAÇÃO VISUAL, COM FRAGMENTOS ERUDIDOS SOB AÇÕES FISICO, QUÍMICAS  E ANTRÓPICAS. \r\nO SÍTIO ARQUEOLÓGICO VALE DOS SONHOS V ESTÁ LOCALIZADO EM QUASE TOTALIDADE DA ada DO EMPREENDIMENTO.",
+        "dt_cadastro": "2025-11-19Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2072,
+        -16.589,
+        -49.2009,
+        -16.5828
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-2450",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.218,
+                -16.5989,
+                0
+              ],
+              [
+                -49.2192,
+                -16.6006,
+                0
+              ],
+              [
+                -49.2196,
+                -16.6003,
+                0
+              ],
+              [
+                -49.2184,
+                -16.5987,
+                0
+              ],
+              [
+                -49.218,
+                -16.5989,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 52507,
+        "identificacao_bem": "Alto Guanabara",
+        "co_iphan": "GO5208707BAST00010",
+        "no_logradouro": null,
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 306,
+        "ds_classificacao": "Pré-contato",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "sintese_bem": "Sítio Litocerâmico a ceu aberto, com artefatos disposto em superfície. Aparentes em um corte de estrada",
+        "dt_cadastro": "2025-05-26Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2196,
+        -16.6006,
+        -49.218,
+        -16.5987
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244f",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2157,
+                -16.5875,
+                0
+              ],
+              [
+                -49.2157,
+                -16.5865,
+                0
+              ],
+              [
+                -49.2152,
+                -16.5865,
+                0
+              ],
+              [
+                -49.2151,
+                -16.5875,
+                0
+              ],
+              [
+                -49.2157,
+                -16.5875,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 12053,
+        "identificacao_bem": "Angico",
+        "co_iphan": "GO5208707BAST00003",
+        "no_logradouro": "À cerca de 2 Km do Ribeirão João Leite",
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 286,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "sintese_bem": null,
+        "dt_cadastro": "2019-05-10Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2157,
+        -16.5875,
+        -49.2151,
+        -16.5865
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244e",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2237,
+                -16.5987,
+                0
+              ],
+              [
+                -49.227,
+                -16.5987,
+                0
+              ],
+              [
+                -49.2265,
+                -16.5946,
+                0
+              ],
+              [
+                -49.2237,
+                -16.5946,
+                0
+              ],
+              [
+                -49.2237,
+                -16.5987,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 12052,
+        "identificacao_bem": "Sítio Sophia",
+        "co_iphan": "GO5208707BAST00002",
+        "no_logradouro": "Localizado em área de pastagem, à 550m do Ribeirão João Leite, recortado por uma estrada v...",
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 286,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "sintese_bem": null,
+        "dt_cadastro": "2019-05-10Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.227,
+        -16.5987,
+        -49.2237,
+        -16.5946
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244d",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.258,
+                -16.6804,
+                0
+              ],
+              [
+                -49.2576,
+                -16.6803,
+                0
+              ],
+              [
+                -49.2573,
+                -16.6801,
+                0
+              ],
+              [
+                -49.2571,
+                -16.6798,
+                0
+              ],
+              [
+                -49.257,
+                -16.6796,
+                0
+              ],
+              [
+                -49.2567,
+                -16.6795,
+                0
+              ],
+              [
+                -49.2564,
+                -16.6795,
+                0
+              ],
+              [
+                -49.2562,
+                -16.6795,
+                0
+              ],
+              [
+                -49.256,
+                -16.6796,
+                0
+              ],
+              [
+                -49.2558,
+                -16.6797,
+                0
+              ],
+              [
+                -49.2554,
+                -16.6797,
+                0
+              ],
+              [
+                -49.2552,
+                -16.6796,
+                0
+              ],
+              [
+                -49.255,
+                -16.6795,
+                0
+              ],
+              [
+                -49.2549,
+                -16.6797,
+                0
+              ],
+              [
+                -49.2548,
+                -16.6799,
+                0
+              ],
+              [
+                -49.2548,
+                -16.6802,
+                0
+              ],
+              [
+                -49.2547,
+                -16.6806,
+                0
+              ],
+              [
+                -49.2547,
+                -16.681,
+                0
+              ],
+              [
+                -49.2548,
+                -16.6813,
+                0
+              ],
+              [
+                -49.2549,
+                -16.6817,
+                0
+              ],
+              [
+                -49.2552,
+                -16.6819,
+                0
+              ],
+              [
+                -49.2556,
+                -16.6822,
+                0
+              ],
+              [
+                -49.2561,
+                -16.6823,
+                0
+              ],
+              [
+                -49.2566,
+                -16.6823,
+                0
+              ],
+              [
+                -49.2572,
+                -16.6821,
+                0
+              ],
+              [
+                -49.2576,
+                -16.6818,
+                0
+              ],
+              [
+                -49.2578,
+                -16.6814,
+                0
+              ],
+              [
+                -49.258,
+                -16.681,
+                0
+              ],
+              [
+                -49.2581,
+                -16.6806,
+                0
+              ],
+              [
+                -49.2581,
+                -16.6805,
+                0
+              ],
+              [
+                -49.2581,
+                -16.6804,
+                0
+              ],
+              [
+                -49.258,
+                -16.6804,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 26457,
+        "identificacao_bem": "Praça Doutor Pedro Ludovico Teixeira GO-5208707-BI-CU-00001",
+        "co_iphan": "GO5208707PSJD00007",
+        "no_logradouro": "Rua 82",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Praça Doutor Pedro Ludovico Teixeira, também conhecido(a) como Praça Cívica, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Regular e de preservação Íntegro.\r\nA Praça Cívica de Goiânia possui centralidade na história da capital goiana, visto que em sua área se localiza a pedra fundamental da cidade. O conjunto arquitetônico do centro administrativo foi ambientado pelo arquiteto urbanista Atílio Corrêa Lima com praças de convivência, fontes luminosas e outros componentes urbanos, sendo todos os elementos com características do art déco. A partir de 1935 o contrato com o arquiteto Atílio Corrêa Lima é recindido e o projeto foi alterado pela Superintendência de Obras de Goiânia com o apoio da empresa Coimbra Bueno & Cia sob a supervisão do engenheiro urbanista Armando Augusto de Godoy.\r\nO plantio das espécies arbóreas iniciou em 1937 com orientação de Campos Sales e Augusto Brade do Jardim Botânico do Rio de Janeiro. Na década de 1940 a arborização e vegetação arbustiva passaram a receber poda de topiaria.\r\nForam analisadas espécies arbóreas (inclusive palmeiras), arbustivas, forração e frutíferas, tendo sido considerado, também, caminhos pedonais, infra-estrutura e equipamentos. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical e recobrimento de feridas.\r\nA Praça Doutor Pedro Ludovico Teixeira, conhecida popularmente como Praça Cívica de Goiânia, foi construída para ser um local central na cidade, onde funcionariam as principais autarquias e seriam celebradas cerimônias civis, militares, religiosas e festivas. Durante mais de cinco décadas teve como principal uso as atividades administrativas da Prefeitura de Goiânia, com avultado fluxo de pessoas, homens e mulheres entre os 20 e 50 anos. Destaca-se também a realização de cerimônias no local, acrescentando às suas funções a acolhida a grandes públicos e autoridades.\r\nAtualmente a Praça Cívica convive com uma realidade ambígua. A valorização de seus elementos arquitetônicos e urbanísticos caminha lado a lado com a pouca valorização por parte dos moradores de Goiânia. Antigas manifestações culturais, como a Feira Hippie que acontecia aos domingos, foram abandonadas ou tiveram seus locais de realização modificados. Contribuiu também para este cenário a degradação da área central de Goiânia, com edifícios históricos ocupados por estabelecimentos comerciais e obstruídos por placas de propaganda, sujeira, pobreza e violência. Os moradores de Goiânia, por sua vez, passaram a procurar outras opções de áreas verdes para o lazer nos finais de semana.",
+        "dt_cadastro": "2020-01-21Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2581,
+        -16.6823,
+        -49.2547,
+        -16.6795
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244c",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2719,
+                -16.6812,
+                0
+              ],
+              [
+                -49.2724,
+                -16.6807,
+                0
+              ],
+              [
+                -49.2727,
+                -16.6802,
+                0
+              ],
+              [
+                -49.2729,
+                -16.6799,
+                0
+              ],
+              [
+                -49.273,
+                -16.6796,
+                0
+              ],
+              [
+                -49.2731,
+                -16.6794,
+                0
+              ],
+              [
+                -49.2732,
+                -16.6791,
+                0
+              ],
+              [
+                -49.2732,
+                -16.6789,
+                0
+              ],
+              [
+                -49.2731,
+                -16.6787,
+                0
+              ],
+              [
+                -49.2737,
+                -16.6786,
+                0
+              ],
+              [
+                -49.2741,
+                -16.6785,
+                0
+              ],
+              [
+                -49.2744,
+                -16.6783,
+                0
+              ],
+              [
+                -49.2748,
+                -16.6781,
+                0
+              ],
+              [
+                -49.2752,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2757,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2757,
+                -16.6781,
+                0
+              ],
+              [
+                -49.2756,
+                -16.6788,
+                0
+              ],
+              [
+                -49.2756,
+                -16.6791,
+                0
+              ],
+              [
+                -49.2755,
+                -16.6793,
+                0
+              ],
+              [
+                -49.2754,
+                -16.6794,
+                0
+              ],
+              [
+                -49.2752,
+                -16.6796,
+                0
+              ],
+              [
+                -49.2749,
+                -16.68,
+                0
+              ],
+              [
+                -49.2748,
+                -16.6802,
+                0
+              ],
+              [
+                -49.2746,
+                -16.6804,
+                0
+              ],
+              [
+                -49.2746,
+                -16.6806,
+                0
+              ],
+              [
+                -49.2746,
+                -16.6808,
+                0
+              ],
+              [
+                -49.2746,
+                -16.6811,
+                0
+              ],
+              [
+                -49.2748,
+                -16.6816,
+                0
+              ],
+              [
+                -49.2749,
+                -16.682,
+                0
+              ],
+              [
+                -49.275,
+                -16.6822,
+                0
+              ],
+              [
+                -49.2741,
+                -16.6822,
+                0
+              ],
+              [
+                -49.2719,
+                -16.6812,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 24219,
+        "identificacao_bem": "Lago das Rosas",
+        "co_iphan": "GO5208707PSJD00006",
+        "no_logradouro": "Alameda das Rosas com Avenida Anhanguera",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Lago das Rosas, também conhecido(a) como Parque Lago das Rosas, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Bom e de preservação Pouco Alterado.\r\nO balneário contava com o lago formado pela água das nascentes, que foi cercado de roseiras, tornando-se um clube popular no qual se podia tomar banho e, ao lado, nas matas do Horto Florestal, fazer programas familiares. Atração muito procurada era o trampolim, cujas muretas, desenhadas em art decó se integravam ao conjunto urbano e arquitetônico que marcava a identidade da nova capital goiana. Havia dois prédios para uso dos visitantes, o Castelinho, ocupado sempre pelos estudantes em suas ações, e outro, que misturava bar e boate e era frequentado por boêmios. Em 1956, o Horto Florestal foi transformado no Jardim Zoológico de Goiânia. Já, no final dos anos 60, o banho no lago passou a ser proibido, visto que os casos de afogamento haviam crescido muito desde sua fundação. Atualmente o Lago das Rosas é visitado semanalmente por mais de 12 mil pessoas e é, sem dúvidas, o único de todos os lugares de Goiânia que mantém frequência permanente desde sua fundação. Foram analisadas espécies arbóreas (inclusive palmeiras), arbustivas e forração, tendo sido considerado, também, caminhos pedonais, infra-estrutura e equipamentos. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical, recobrimento de feridas, ataque de insetos xilófagos, pragas ou doenças. O patrimônio vegetal do Lago das Rosas é considerado bom do ponto de vista estrutural e fitossanitário.O Lago das Rosas é o principal parque urbano de Goiânia. O local possui função recreativa, contemplativa e esportiva. As primeiras decorrem de seu aspecto bucólico, que contrasta com a profusão de construções no seu entorno. A grande quantidade de espécies arbóreas possibilita o desfrute de áreas de sombra, nas quais os frequentadores podem descansar sozinhos ou com acompanhantes. A última foi aprimorada com a instalação de novos equipamentos no ano de 2007, atraindo grande número de moradores da região para a prática de caminhada e exercícios aeróbicos. O Lago das Rosas, no entanto, também possui outro tipo de uso, decorrente da existência do Zoológico em suas dependências. O Zoológico, cuja entrada é paga, atrai número menor de pessoas, tendo como uso a preservação de espécies vegetais e os cuidados com os animais.",
+        "dt_cadastro": "2019-10-11Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2757,
+        -16.6822,
+        -49.2719,
+        -16.6776
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244b",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2619,
+                -16.6841,
+                0
+              ],
+              [
+                -49.2608,
+                -16.6838,
+                0
+              ],
+              [
+                -49.2604,
+                -16.6835,
+                0
+              ],
+              [
+                -49.2602,
+                -16.6829,
+                0
+              ],
+              [
+                -49.2602,
+                -16.6825,
+                0
+              ],
+              [
+                -49.2604,
+                -16.6822,
+                0
+              ],
+              [
+                -49.2606,
+                -16.6821,
+                0
+              ],
+              [
+                -49.2607,
+                -16.682,
+                0
+              ],
+              [
+                -49.2608,
+                -16.6818,
+                0
+              ],
+              [
+                -49.2607,
+                -16.6816,
+                0
+              ],
+              [
+                -49.2607,
+                -16.6816,
+                0
+              ],
+              [
+                -49.2605,
+                -16.6813,
+                0
+              ],
+              [
+                -49.2604,
+                -16.681,
+                0
+              ],
+              [
+                -49.2602,
+                -16.6804,
+                0
+              ],
+              [
+                -49.2603,
+                -16.6801,
+                0
+              ],
+              [
+                -49.2604,
+                -16.68,
+                0
+              ],
+              [
+                -49.2605,
+                -16.6798,
+                0
+              ],
+              [
+                -49.2611,
+                -16.68,
+                0
+              ],
+              [
+                -49.2619,
+                -16.6802,
+                0
+              ],
+              [
+                -49.2621,
+                -16.6801,
+                0
+              ],
+              [
+                -49.2622,
+                -16.6798,
+                0
+              ],
+              [
+                -49.2623,
+                -16.68,
+                0
+              ],
+              [
+                -49.2625,
+                -16.6802,
+                0
+              ],
+              [
+                -49.2629,
+                -16.6804,
+                0
+              ],
+              [
+                -49.2633,
+                -16.6805,
+                0
+              ],
+              [
+                -49.2635,
+                -16.6806,
+                0
+              ],
+              [
+                -49.2629,
+                -16.6824,
+                0
+              ],
+              [
+                -49.2628,
+                -16.6827,
+                0
+              ],
+              [
+                -49.2627,
+                -16.6829,
+                0
+              ],
+              [
+                -49.2622,
+                -16.6833,
+                0
+              ],
+              [
+                -49.2621,
+                -16.6835,
+                0
+              ],
+              [
+                -49.262,
+                -16.6836,
+                0
+              ],
+              [
+                -49.2619,
+                -16.6841,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 23988,
+        "identificacao_bem": "Bosque dos Buritis",
+        "co_iphan": "GO5208707PSJD00002",
+        "no_logradouro": "Entre as Ruas 1, 29, Avenida Assis Chateubriant e Alameda dos Buritis",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Bosque dos Buritis, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Bom e de preservação Pouco Alterado. Projeto inicial de Atílio Corrêa Lima, modificado diversas vezes ao longo do tempo devido ao processo de expansão do núcleo urbano de Goiânia. Atualmente o Bosque dos Buritis conta com apenas 30% da área originalmente especificada no projeto de Atílio Corrêa Lima. É um dos parques urbanos mais procurados pela população de Goiânia, principalmente nos finais de semana, quando é possível também visitar o Museu de Arte Contemporânea e desfrutar dos equipamentos urbanos como bancos e mesas para a prática de jogos ou lanches, ou mesmo para a observação dos animais que buscam o Bosque para se abrigarem no meio da cidade. Foram analisadas espécies arbóreas (inclusive palmeiras), arbustivas e forração, tendo sido considerado, também, caminhos pedonais, infra-estrutura e equipamentos. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical, recobrimento de feridas, ataque de insetos xilófagos, pragas ou doenças. O patrimônio vegetal do Bosque dos Buritis é considerado bom do ponto de vista estrutural e fitossanitário. O Bosque dos Buritis possui uso recreativo, sendo um dos principais parques urbanos da cidade de Goiânia. Seu principal atrativo é a concentração de áreas verdes e recursos minerais, que amenizam o calor e a baixa umidade característicos de Goiânia.",
+        "dt_cadastro": "2019-09-25Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2635,
+        -16.6841,
+        -49.2602,
+        -16.6798
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-244a",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2584,
+                -16.6798,
+                0
+              ],
+              [
+                -49.255,
+                -16.6788,
+                0
+              ],
+              [
+                -49.2599,
+                -16.664,
+                0
+              ],
+              [
+                -49.2633,
+                -16.6649,
+                0
+              ],
+              [
+                -49.2584,
+                -16.6798,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 23987,
+        "identificacao_bem": "Avenida Goiás",
+        "co_iphan": "GO5208707PSJD00001",
+        "no_logradouro": "Avenida Goiás",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Avenida Goiás , localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Regular e de preservação Pouco Alterado.\r\nA Avenida Goiás possuía prestígio entre os moradores por dispor de um jardim em sua porção central, formando uma espécie de boulevard com ampla arborização e paisagismo composto por canteiros de flores e arbustos, além de fontes de água, bancos, obeliscos e um relógio nas proximidades da Praça Cívica. No cruzamento entre a Avenida Goiás e a Avenida Anhanguera fora construída a Praça do Bandeirante, no ano de 1938. Nela foi instalada um monumento a Anhanguera, de autoria de Armando Zago, que formou uma rotatória no ponto central da Avenida Goiás. O projeto paisagístico da avenida, portanto, era composto por seus canteiros centrais e pela praça com o monumento em homenagem ao bandeirante.\r\nA Avenida Goiás se alongava formando o eixo principal de ocupação da nova capital. Ligava a Praça do Trabalhador, onde se localizava a Estação Ferroviária, e a Praça Cívica, sede das principais autarquias municipais e estaduais, e também local das principais solenidades e festividades da nova capital. A Avenida Goiás, por sua vez, foi projetada para ser um “passeio público” para que os moradores desfrutassem de opções de lazer. \r\nForam analisadas espécies arbóreas (inclusive palmeiras), arbustivas e forração. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical e recobrimento de feridas, tampouco manchas foliares por fungo ou doença. No entanto observa-se que na cidade de Goiânia a espécie Pachira aquatica, munguba, sofre com o ataque do besouro-da-munguba (Phelypera griseofasciata), sendo que no canteiro 1 da Avenida Goiás foi detectada uma árvore morta, provavelmente em conseqüência do ataque do besouro. Pontualmente foi observado em raiz da espécie Ficus microcarpa, fícus, e em tronco da espécie Pachira aquatica, munguba, ataque de insetos como a Pseudococcus spp., conhecido como cochonilha branca, capaz de sugar a seiva da planta causando o seu enfraquecimento.\r\nAs espécies vegetais ornamentais apresentam, de modo geral, um bom estado de conservação do ponto de vista estrutural, apesar de apresentarem em alguns pontos ataque de insetos. Considera-se que o estado fitossanitário do patrimônio vegetal é bom.",
+        "dt_cadastro": "2019-09-25Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2633,
+        -16.6798,
+        -49.255,
+        -16.664
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-2449",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2449,
+                -16.6766,
+                0
+              ],
+              [
+                -49.245,
+                -16.6766,
+                0
+              ],
+              [
+                -49.245,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2451,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2452,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2452,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2453,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2453,
+                -16.6767,
+                0
+              ],
+              [
+                -49.2454,
+                -16.6767,
+                0
+              ],
+              [
+                -49.2454,
+                -16.6768,
+                0
+              ],
+              [
+                -49.2455,
+                -16.6768,
+                0
+              ],
+              [
+                -49.2456,
+                -16.6769,
+                0
+              ],
+              [
+                -49.2456,
+                -16.6769,
+                0
+              ],
+              [
+                -49.2456,
+                -16.6769,
+                0
+              ],
+              [
+                -49.2456,
+                -16.677,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6771,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6771,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6772,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6772,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6774,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6774,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6775,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6775,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6775,
+                0
+              ],
+              [
+                -49.2457,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2456,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2456,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2455,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2455,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2455,
+                -16.6778,
+                0
+              ],
+              [
+                -49.2454,
+                -16.6778,
+                0
+              ],
+              [
+                -49.2454,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2453,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2453,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2452,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2451,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2451,
+                -16.6779,
+                0
+              ],
+              [
+                -49.245,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2449,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2448,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2447,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2447,
+                -16.678,
+                0
+              ],
+              [
+                -49.2446,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2446,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2445,
+                -16.6779,
+                0
+              ],
+              [
+                -49.2445,
+                -16.6778,
+                0
+              ],
+              [
+                -49.2444,
+                -16.6778,
+                0
+              ],
+              [
+                -49.2443,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2442,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2442,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2441,
+                -16.6777,
+                0
+              ],
+              [
+                -49.244,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2439,
+                -16.6777,
+                0
+              ],
+              [
+                -49.2438,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2437,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2436,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2436,
+                -16.6776,
+                0
+              ],
+              [
+                -49.2435,
+                -16.6775,
+                0
+              ],
+              [
+                -49.2434,
+                -16.6775,
+                0
+              ],
+              [
+                -49.2433,
+                -16.6774,
+                0
+              ],
+              [
+                -49.2432,
+                -16.6774,
+                0
+              ],
+              [
+                -49.2431,
+                -16.6774,
+                0
+              ],
+              [
+                -49.243,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2429,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2428,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2427,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2427,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2426,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2426,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2425,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2425,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2424,
+                -16.6773,
+                0
+              ],
+              [
+                -49.2424,
+                -16.6772,
+                0
+              ],
+              [
+                -49.2424,
+                -16.6772,
+                0
+              ],
+              [
+                -49.2423,
+                -16.6771,
+                0
+              ],
+              [
+                -49.2422,
+                -16.6771,
+                0
+              ],
+              [
+                -49.2421,
+                -16.677,
+                0
+              ],
+              [
+                -49.242,
+                -16.6769,
+                0
+              ],
+              [
+                -49.242,
+                -16.6769,
+                0
+              ],
+              [
+                -49.242,
+                -16.6768,
+                0
+              ],
+              [
+                -49.242,
+                -16.6767,
+                0
+              ],
+              [
+                -49.242,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2419,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2419,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2419,
+                -16.6764,
+                0
+              ],
+              [
+                -49.2419,
+                -16.6764,
+                0
+              ],
+              [
+                -49.2419,
+                -16.6763,
+                0
+              ],
+              [
+                -49.242,
+                -16.6763,
+                0
+              ],
+              [
+                -49.242,
+                -16.6763,
+                0
+              ],
+              [
+                -49.2421,
+                -16.6763,
+                0
+              ],
+              [
+                -49.2421,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2421,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2422,
+                -16.6761,
+                0
+              ],
+              [
+                -49.2423,
+                -16.676,
+                0
+              ],
+              [
+                -49.2424,
+                -16.676,
+                0
+              ],
+              [
+                -49.2425,
+                -16.676,
+                0
+              ],
+              [
+                -49.2426,
+                -16.676,
+                0
+              ],
+              [
+                -49.2427,
+                -16.676,
+                0
+              ],
+              [
+                -49.2428,
+                -16.676,
+                0
+              ],
+              [
+                -49.2429,
+                -16.6759,
+                0
+              ],
+              [
+                -49.2429,
+                -16.6759,
+                0
+              ],
+              [
+                -49.243,
+                -16.6759,
+                0
+              ],
+              [
+                -49.2431,
+                -16.676,
+                0
+              ],
+              [
+                -49.2431,
+                -16.676,
+                0
+              ],
+              [
+                -49.2431,
+                -16.6761,
+                0
+              ],
+              [
+                -49.2432,
+                -16.6761,
+                0
+              ],
+              [
+                -49.2433,
+                -16.6761,
+                0
+              ],
+              [
+                -49.2435,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2436,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2437,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2438,
+                -16.6762,
+                0
+              ],
+              [
+                -49.2439,
+                -16.6762,
+                0
+              ],
+              [
+                -49.244,
+                -16.6763,
+                0
+              ],
+              [
+                -49.2441,
+                -16.6763,
+                0
+              ],
+              [
+                -49.2442,
+                -16.6764,
+                0
+              ],
+              [
+                -49.2442,
+                -16.6764,
+                0
+              ],
+              [
+                -49.2444,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2445,
+                -16.6765,
+                0
+              ],
+              [
+                -49.2446,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2448,
+                -16.6766,
+                0
+              ],
+              [
+                -49.2449,
+                -16.6766,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 24002,
+        "identificacao_bem": "Praça Universitária",
+        "co_iphan": "GO5208707PSJD00005",
+        "no_logradouro": "Avenida Universitária",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Praça Universitária, também conhecido(a) como Museu de esculturas ao ar livre , localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Bom e de preservação Íntegro. Praça Universitária teve seu projeto elaborado em 1933 por Atílio Corrêa Lima. No entanto, sua construção se deu apenas no final da década de 1960, entre 1967 e 1969, com projeto dos arquitetos Elder Rocha Lima e Valdemar Cordeiro. Em sua inauguração ela contava com áreas livres, canteiros ajardinados, caminhos calçados com pedras portuguesas e grande quantidade de árvores, proporcionando sombras e locais para reuniões. No centro da Praça Universitária foi construído o edifício do Museu de Artes de Goiânia, cujo projeto, dos arquitetos José Magalhães Jr., Massimo Fiochi e Heitor Ferreira, ganhou a Medalha de Ouro do XVII Salão Paulista de Arte Moderna em 1968. \r\nForam analisadas espécies arbóreas (inclusive palmeiras), arbustivas, forração e frutíferas. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical e recobrimento de feridas.\r\nQuando da revitalização da Praça Universitária, em 2011, várias espécies arbóreas foram retiradas para dar lugar a outras espécies. A espécie ornamental, Duranta repens, conhecida como pingo-de-ouro, que fazia a bordadura dos canteiros, também foi retirada. De acordo com a análise in loco, o estado fitossanitário das folhas e raízes na maioria das espécies presentes na Praça Universitária é bom. Entretanto, foi constatado em um exemplar da espécie Coesalpinea echinata, popularmente conhecido como Pau-brasil, infestação por inseto tipo cochonilha.\r\nPraça Universitária, localizada entre as duas maiores Universidades de Goiânia, é um espaço cuja função principal, historicamente, se ligou ao encontro entre os alunos das instituições de ensino de nível superior localizadas no Setor Leste Universitário. Seu uso, no entanto, não se limita ao lazer, uma vez que nela funciona, desde a década de 1980, a Biblioteca Municipal Marieta Telles Machado, que recebe público diversificado, formado por universitários e demais estudantes, além dos moradores das imediações da Praça Universitária. Os visitantes também são atraídos ao local pela presença de obras de arte expostas a céu aberto, que compõem em conjunto de atrativos juntamente com a edificação moderna que abriga a biblioteca e o Museu de Artes de Goiânia. A infra-estrutura da praça contribui para a fruição de sua arborização, com bancos localizados sob as copas de árvores antigas que proporcionam sombra aos visitantes. Os caminhos formam pequenas trilhas que são percorridas para a apreciação das obras de arte. Os quiosques de alimentação também contribuem para atrair os jovens universitários, que fazem deles um ponto de encontro.",
+        "dt_cadastro": "2019-09-26Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2457,
+        -16.678,
+        -49.2419,
+        -16.6759
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "bem_poligono.fid-3400ad7b_1a2287fce1f_-2448",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -49.2702,
+                -16.6719,
+                0
+              ],
+              [
+                -49.27,
+                -16.672,
+                0
+              ],
+              [
+                -49.2698,
+                -16.6721,
+                0
+              ],
+              [
+                -49.2696,
+                -16.6721,
+                0
+              ],
+              [
+                -49.2694,
+                -16.6721,
+                0
+              ],
+              [
+                -49.2692,
+                -16.672,
+                0
+              ],
+              [
+                -49.2691,
+                -16.6719,
+                0
+              ],
+              [
+                -49.269,
+                -16.6718,
+                0
+              ],
+              [
+                -49.2689,
+                -16.6716,
+                0
+              ],
+              [
+                -49.2689,
+                -16.6714,
+                0
+              ],
+              [
+                -49.269,
+                -16.6712,
+                0
+              ],
+              [
+                -49.269,
+                -16.671,
+                0
+              ],
+              [
+                -49.2691,
+                -16.6708,
+                0
+              ],
+              [
+                -49.2692,
+                -16.6707,
+                0
+              ],
+              [
+                -49.2694,
+                -16.6706,
+                0
+              ],
+              [
+                -49.2697,
+                -16.6706,
+                0
+              ],
+              [
+                -49.2698,
+                -16.6706,
+                0
+              ],
+              [
+                -49.27,
+                -16.6707,
+                0
+              ],
+              [
+                -49.2702,
+                -16.6707,
+                0
+              ],
+              [
+                -49.2703,
+                -16.6709,
+                0
+              ],
+              [
+                -49.2705,
+                -16.6711,
+                0
+              ],
+              [
+                -49.2705,
+                -16.6713,
+                0
+              ],
+              [
+                -49.2705,
+                -16.6715,
+                0
+              ],
+              [
+                -49.2705,
+                -16.6716,
+                0
+              ],
+              [
+                -49.2704,
+                -16.6718,
+                0
+              ],
+              [
+                -49.2702,
+                -16.6719,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "poligono",
+      "properties": {
+        "id_bem": 23994,
+        "identificacao_bem": "Praça Santos Dumont",
+        "co_iphan": "GO5208707PSJD00004",
+        "no_logradouro": "Praça Santos Dumont",
+        "nu_logradouro": null,
+        "id_natureza": 5,
+        "ds_natureza": "Bem Paisagístico",
+        "codigo_iphan": "PS",
+        "id_classificacao": 281,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 9,
+        "ds_tipo_bem": "Jardim Histórico",
+        "sg_tipo_bem": "JD",
+        "sintese_bem": "Praça Santos Dumont, também conhecido(a) como Praça do Avião, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Paisagístico, do tipo Jardim Histórico, com estado de conservação Bom e de preservação Pouco Alterado.\r\nPraça do Avião, quando de sua inauguração em outubro de 1969, tratava-se de um espaço empoeirado, onde se realizavam as feiras. Aos poucos, adquiriu outra condição, vindo a se transformarem um dos principais pontos do bairro, reunindo os principais comércios, a Igreja e o colégio e seus valores simbólicos. Na década de 1970, já calçada, ganhou ares modernistas com a construção de um espelho d’água, sobre o qual foi disposta a carcaça de um F-8 Gloster, aeronave utilizada nas ligações de Goiânia com outras localidades. Uma pista de aeromodelismo era o passatempo de adultos e crianças. No final da década de 1970 o Gloster F-8 foi substituído por uma réplica do 14 Bis, homenageando seu inventor, Santos Dumont, que dá nome à Praça. \r\nA Praça do Avião possui função predominantemente recreativa, voltada para a prática de esportes como a caminhada, skate, patins e ciclismo, proporcionando também espaços para descanso e encontro entre pessoas e grupos.\r\nForam analisadas espécies arbóreas (inclusive palmeiras), arbustivas, de forração e frutíferas. Não foram observadas nas espécies arbóreas podas irregulares, caimento apical e recobrimento de feridas. Observa-se que na cidade de Goiânia a espécie Pachira aquatica, munguba, sofre com o ataque do besouro-da-munguba, Phelypera griseofasciata, fato observado em uma árvore desta espécie caracterizado pelo orifício na base do tronco e a presença de cerne oco, podendo ocasionar a morte e a queda da mesma. Foi detectado na espécie Coesalpinea echinata, pau-brasil, o ataque de insetos xilófagos, cupim, caracterizado pelos caminhos (túneis) que determinam uma infestação termítica subterrânea, podendo causar a morte ou o declínio do vegetal. Para um diagnóstico detalhado da dimensão do ataque de insetos xilófagos há necessidade de realizar a prospecção do caule, com broca apropriada.",
+        "dt_cadastro": "2019-09-25Z",
+        "_layer": "SICG:bem_poligono"
+      },
+      "bbox": [
+        -49.2705,
+        -16.6721,
+        -49.2689,
+        -16.6706
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-243d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2071,
+          -16.587
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 53952,
+        "identificacao_bem": "Vale dos Sonhos V",
+        "co_iphan": "GO5208707BAST00011",
+        "no_logradouro": null,
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 41,
+        "ds_classificacao": "Pré-colonial",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "id_protecao_bem": 17766,
+        "id_tipo_protecao": 6,
+        "ds_tipo_protecao": "Registro de sitio arqueológico",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Vale dos Sonhos V, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Arqueológico, do tipo Sítio pré-colonial, a céu aberto, está inserido em área de média vertente, O sítio encontra-se  em superfície e sub, com artefatos dispostos em grande densidade perfazendo 17.71 hectares da ADA.\r\nSÍTIO A CÉU ABERTO, UNICOMPONENCIAL, PRÉ-COLONIAL, COM VESTÍGIOS CERÂMICOS, DE MÉDIA VERTENTE E SUAVE DECLIVIDADE, NA BACIA DO RIO MEIA PONTE,  400 METROS LINEARES DO CÓRREGO BÁLSAMO (ALTIMETRIAS VARIANDO ENTRE 801 E 782 M.  ENCONTRA-SE NO MUNICÍPIO DE GOIÂNIA GOIÁS/GO, O SOLO É DO TIPO LATOSSOLO VERMELHO ÁCRICO, APRESENTANDO CORES VERMELHAS ACENTUADAS. ATUALMENTE A ZONA DO POLÍGONO ALVO DESTE SÍTIO APRESENTA APENAS VEGETAÇÃO RASTEIRA E SECA. TRATA-SE DE UM SÍTIO ARQUEOLÓGICO PRÉ-COLONIAL, CERÂMICO A CÉU ABERTO, DA TRADIÇÃO ARATU, COM GRANDES DIMENSÕES E GRANDE DISPERSÃO DE ARTEFATOS EM SUPERFÍCIE, ONDE A CULTURA MATERIAL ENCONTRA-SE A DISPOSIÇÃO SOB OBSERVAÇÃO VISUAL, COM FRAGMENTOS ERUDIDOS SOB AÇÕES FISICO, QUÍMICAS  E ANTRÓPICAS. \r\nO SÍTIO ARQUEOLÓGICO VALE DOS SONHOS V ESTÁ LOCALIZADO EM QUASE TOTALIDADE DA ada DO EMPREENDIMENTO.",
+        "dt_cadastro": "2025-11-19Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2071,
+        -16.587,
+        -49.2071,
+        -16.587
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-243c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2194,
+          -16.6002
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 52507,
+        "identificacao_bem": "Alto Guanabara",
+        "co_iphan": "GO5208707BAST00010",
+        "no_logradouro": null,
+        "nu_logradouro": null,
+        "id_natureza": 3,
+        "ds_natureza": "Bem Arqueológico",
+        "codigo_iphan": "BA",
+        "id_classificacao": 306,
+        "ds_classificacao": "Pré-contato",
+        "id_tipo_bem": 4,
+        "ds_tipo_bem": "Sítio",
+        "sg_tipo_bem": "ST",
+        "id_protecao_bem": 16844,
+        "id_tipo_protecao": 6,
+        "ds_tipo_protecao": "Registro de sitio arqueológico",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Sítio Litocerâmico a ceu aberto, com artefatos disposto em superfície. Aparentes em um corte de estrada",
+        "dt_cadastro": "2025-05-26Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2194,
+        -16.6002,
+        -49.2194,
+        -16.6002
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-243b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2563,
+          -16.6808
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 3218,
+        "identificacao_bem": "Acervo Arquitetônico e Urbanístico Art Déco de Goiânia",
+        "co_iphan": "GO5208707BICU00001",
+        "no_logradouro": "Praça Doutor Pedro Ludovico Teixeira",
+        "nu_logradouro": "1",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 219,
+        "ds_classificacao": "Sem classificação",
+        "id_tipo_bem": 7,
+        "ds_tipo_bem": "Conjunto Urbano",
+        "sg_tipo_bem": "CU",
+        "id_protecao_bem": 1388,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "O Acervo Arquitetônico e Urbanístico Art Déco de Goiânia, localizado no estado de Goiás (GO), corresponde aos componentes edificados em estilo e elementos decorativos designados art déco, e à estrutura viária remanescente do Plano Urbano do arquiteto Atílio Corrêa Lima, acrescida de trecho pré-existente da primitiva vila e cidade de Campinas, atual bairro de mesmo nome, sendo constituído pelos seguintes bens, em ordem alfabética: Chefatura de Polícia; Coreto; Delegacia Fiscal; Departamento Estadual de Informação; Escola Técnica Federal e Pórtico; Estação Ferroviária; Fontes Luminosas; Fórum e Tribunal de Justiça; Grande Hotel; Juízo Eleitoral; Lyceu de Goiânia; Mureta e Trampolim do Lago das Rosas; Obeliscos; Palace Hotel; Palácio das Esmeraldas; Residência Pedro Ludovico; Secretaria Geral; Subprefeitura e Fórum de Campinas; Teatro Goiânia; Torre do Relógio; e Traçado Viário dos Núcleos Pioneiros (bairros Centro e Campinas). É um bem imóvel, do tipo Conjunto Urbano, com estado de conservação regular e estado de preservação pouco alterado.",
+        "dt_cadastro": "2018-01-09Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2563,
+        -16.6808,
+        -49.2563,
+        -16.6808
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-243a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2551,
+          -16.6799
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 39753,
+        "identificacao_bem": "Departamento de Imprensa e Propaganda",
+        "co_iphan": "GO5208707BIED00017",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "1",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 11298,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Departamento de Imprensa e Propaganda, também conhecido(a) como Zoroastro Artiaga, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2022-04-27Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2551,
+        -16.6799,
+        -49.2551,
+        -16.6799
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2439",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2551,
+          -16.6799
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 39753,
+        "identificacao_bem": "Departamento de Imprensa e Propaganda",
+        "co_iphan": "GO5208707BIED00017",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "1",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 11297,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Departamento de Imprensa e Propaganda, também conhecido(a) como Zoroastro Artiaga, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2022-04-27Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2551,
+        -16.6799,
+        -49.2551,
+        -16.6799
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2438",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2613,
+          -16.6764
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 35233,
+        "identificacao_bem": "Teatro Goiânia",
+        "co_iphan": "GO5208707BIED00014",
+        "no_logradouro": "23",
+        "nu_logradouro": "252",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8565,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Teatro Goiânia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-12-06Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2613,
+        -16.6764,
+        -49.2613,
+        -16.6764
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2437",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2613,
+          -16.6764
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 35233,
+        "identificacao_bem": "Teatro Goiânia",
+        "co_iphan": "GO5208707BIED00014",
+        "no_logradouro": "23",
+        "nu_logradouro": "252",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8564,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Teatro Goiânia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-12-06Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2613,
+        -16.6764,
+        -49.2613,
+        -16.6764
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2436",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2747,
+          -16.6785
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 32856,
+        "identificacao_bem": "Trampolim",
+        "co_iphan": "GO5208707BIED00004",
+        "no_logradouro": "Anhanguera",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7311,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Trampolim, também conhecido(a) como Trampolim do Lago das Rosas, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-04-14Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2747,
+        -16.6785,
+        -49.2747,
+        -16.6785
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2435",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2747,
+          -16.6785
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 32856,
+        "identificacao_bem": "Trampolim",
+        "co_iphan": "GO5208707BIED00004",
+        "no_logradouro": "Anhanguera",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7310,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Trampolim, também conhecido(a) como Trampolim do Lago das Rosas, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-04-14Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2747,
+        -16.6785,
+        -49.2747,
+        -16.6785
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2434",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2539,
+          -16.6765
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 34412,
+        "identificacao_bem": "Liceu de Goiânia",
+        "co_iphan": "GO5208707BIED00012",
+        "no_logradouro": "21",
+        "nu_logradouro": "10",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8326,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Liceu de Goiânia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-10-07Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2539,
+        -16.6765,
+        -49.2539,
+        -16.6765
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2433",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2539,
+          -16.6765
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 34412,
+        "identificacao_bem": "Liceu de Goiânia",
+        "co_iphan": "GO5208707BIED00012",
+        "no_logradouro": "21",
+        "nu_logradouro": "10",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8325,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Liceu de Goiânia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-10-07Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2539,
+        -16.6765,
+        -49.2539,
+        -16.6765
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2432",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2576,
+          -16.6758
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 34295,
+        "identificacao_bem": "Grande Hotel",
+        "co_iphan": "GO5208707BIED00011",
+        "no_logradouro": "Avenida Goiás",
+        "nu_logradouro": "462",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8277,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Grande Hotel, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Muito Alterado.",
+        "dt_cadastro": "2021-09-29Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2576,
+        -16.6758,
+        -49.2576,
+        -16.6758
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2431",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2576,
+          -16.6758
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 34295,
+        "identificacao_bem": "Grande Hotel",
+        "co_iphan": "GO5208707BIED00011",
+        "no_logradouro": "Avenida Goiás",
+        "nu_logradouro": "462",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8276,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Grande Hotel, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Muito Alterado.",
+        "dt_cadastro": "2021-09-29Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2576,
+        -16.6758,
+        -49.2576,
+        -16.6758
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2430",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2576,
+          -16.6758
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 34295,
+        "identificacao_bem": "Grande Hotel",
+        "co_iphan": "GO5208707BIED00011",
+        "no_logradouro": "Avenida Goiás",
+        "nu_logradouro": "462",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8275,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Grande Hotel, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Muito Alterado.",
+        "dt_cadastro": "2021-09-29Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2576,
+        -16.6758,
+        -49.2576,
+        -16.6758
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2557,
+          -16.6805
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 33078,
+        "identificacao_bem": "Antiga Secretaria Geral",
+        "co_iphan": "GO5208707BIED00006",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "2",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7475,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "A Antiga Secretaria Geral, também conhecida como Centro Cultural Marietta Telles Machado, foi projetada por Attílio Corrêa Lima e começou a ser construída em 1933, tendo sido inaugurada em 1936. Localiza-se na Praça Cívica, na cidade de Goiânia - GO. É um bem imóvel, do tipo edificação, com estado de conservação regular e de preservação pouco alterado.",
+        "dt_cadastro": "2021-05-13Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2557,
+        -16.6805,
+        -49.2557,
+        -16.6805
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2557,
+          -16.6805
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 33078,
+        "identificacao_bem": "Antiga Secretaria Geral",
+        "co_iphan": "GO5208707BIED00006",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "2",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7473,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "A Antiga Secretaria Geral, também conhecida como Centro Cultural Marietta Telles Machado, foi projetada por Attílio Corrêa Lima e começou a ser construída em 1933, tendo sido inaugurada em 1936. Localiza-se na Praça Cívica, na cidade de Goiânia - GO. É um bem imóvel, do tipo edificação, com estado de conservação regular e de preservação pouco alterado.",
+        "dt_cadastro": "2021-05-13Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2557,
+        -16.6805,
+        -49.2557,
+        -16.6805
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2746,
+          -16.6785
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 32854,
+        "identificacao_bem": "Mureta de Proteção do Lago das Rosas",
+        "co_iphan": "GO5208707BIED00003",
+        "no_logradouro": "Anhanguera",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7309,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Mureta de Proteção do Lago das Rosas, também conhecido(a) como Mureta do Lago das Rosas, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-04-14Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2746,
+        -16.6785,
+        -49.2746,
+        -16.6785
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2746,
+          -16.6785
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 32854,
+        "identificacao_bem": "Mureta de Proteção do Lago das Rosas",
+        "co_iphan": "GO5208707BIED00003",
+        "no_logradouro": "Anhanguera",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7308,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Mureta de Proteção do Lago das Rosas, também conhecido(a) como Mureta do Lago das Rosas, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-04-14Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2746,
+        -16.6785,
+        -49.2746,
+        -16.6785
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2568,
+          -16.6811
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 33074,
+        "identificacao_bem": "Antigo Fórum e Tribunal de Justiça",
+        "co_iphan": "GO5208707BIED00005",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "1",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7472,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Antigo Fórum e Tribunal de Justia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-05-12Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2568,
+        -16.6811,
+        -49.2568,
+        -16.6811
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-242a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2568,
+          -16.6811
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 33074,
+        "identificacao_bem": "Antigo Fórum e Tribunal de Justiça",
+        "co_iphan": "GO5208707BIED00005",
+        "no_logradouro": "Pedro Ludovico",
+        "nu_logradouro": "1",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 7471,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Antigo Fórum e Tribunal de Justia, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-05-12Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2568,
+        -16.6811,
+        -49.2568,
+        -16.6811
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2429",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2947,
+          -16.6676
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 33983,
+        "identificacao_bem": "Palace Hotel",
+        "co_iphan": "GO5208707BIED00010",
+        "no_logradouro": "24 de Outubro",
+        "nu_logradouro": "120",
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8116,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Palace Hotel, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Ruim e de preservação Muito Alterado.",
+        "dt_cadastro": "2021-09-14Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2947,
+        -16.6676,
+        -49.2947,
+        -16.6676
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2428",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2592,
+          -16.6811
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 35230,
+        "identificacao_bem": "Residência de Pedro Ludovico Teixeira",
+        "co_iphan": "GO5208707BIED00013",
+        "no_logradouro": "Dona Gercina Borges Teixeira",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8563,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Residência de Pedro Ludovico Teixeira , também conhecido(a) como Museu Pedro Ludovico Teixeira, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-12-06Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2592,
+        -16.6811,
+        -49.2592,
+        -16.6811
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "Bem_Protecao.fid-3400ad7b_1a2287fce1f_-2427",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2592,
+          -16.6811
+        ]
+      },
+      "geometry_name": "ponto",
+      "properties": {
+        "id_bem": 35230,
+        "identificacao_bem": "Residência de Pedro Ludovico Teixeira",
+        "co_iphan": "GO5208707BIED00013",
+        "no_logradouro": "Dona Gercina Borges Teixeira",
+        "nu_logradouro": null,
+        "id_natureza": 2,
+        "ds_natureza": "Bem Imóvel",
+        "codigo_iphan": "BI",
+        "id_classificacao": 18,
+        "ds_classificacao": "Arquitetura civil",
+        "id_tipo_bem": 8,
+        "ds_tipo_bem": "Edificação",
+        "sg_tipo_bem": "ED",
+        "id_protecao_bem": 8562,
+        "id_tipo_protecao": 1,
+        "ds_tipo_protecao": "Tombamento",
+        "id_condicao_protecao": 0,
+        "ds_condicao_protecao": "Existente",
+        "sintese_bem": "Residência de Pedro Ludovico Teixeira , também conhecido(a) como Museu Pedro Ludovico Teixeira, localizado(a) no estado de Goiás, cidade(s) de Goiânia, é um Bem Imóvel, do tipo Edificação, com estado de conservação Regular e de preservação Pouco Alterado.",
+        "dt_cadastro": "2021-12-06Z",
+        "_layer": "SICG:Bem_Protecao"
+      },
+      "bbox": [
+        -49.2592,
+        -16.6811,
+        -49.2592,
+        -16.6811
+      ]
+    }
+  ]
+}

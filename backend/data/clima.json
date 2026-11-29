@@ -1,0 +1,29 @@
+{
+  "fonte": "Open-Meteo Archive API (Oficial/Meteorológico)",
+  "coords": {
+    "lat": -16.65,
+    "lon": -49.25
+  },
+  "seca_agosto": {
+    "periodo": "2024-08-01 a 2024-08-31",
+    "temp_min": 11.0,
+    "temp_max": 34.8,
+    "temp_media": 24.0,
+    "umidade_min": 8,
+    "umidade_media": 33.2,
+    "horas_umidade_abaixo_30": 350,
+    "horas_umidade_abaixo_20": 135,
+    "chuva_total_mm": 0.0
+  },
+  "chuva_janeiro": {
+    "periodo": "2025-01-01 a 2025-01-31",
+    "temp_min": 19.5,
+    "temp_max": 34.2,
+    "temp_media": 24.3,
+    "umidade_min": 29,
+    "umidade_media": 76.6,
+    "horas_umidade_abaixo_30": 1,
+    "horas_umidade_abaixo_20": 0,
+    "chuva_total_mm": 158.9
+  }
+}

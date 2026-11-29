@@ -1,0 +1,80 @@
+[
+  {
+    "tipo": "carencia",
+    "bairro": "Vila Itatiaia",
+    "polo": "Campus Samambaia",
+    "lat": -16.6042,
+    "lon": -49.2541,
+    "titulo": "Falta lavanderia e padaria aberta cedo perto da entrada da UFG",
+    "descricao": "Muitos estudantes e moradores precisam ir até outros bairros para achar padaria artesanal ou lavanderia self-service.",
+    "estado_imovel": null,
+    "autor": "Morador local",
+    "confirmacoes": 4,
+    "status": "Verificado"
+  },
+  {
+    "tipo": "problema",
+    "bairro": "Setor Leste Vila Nova",
+    "polo": "Leste Botafogo",
+    "lat": -16.6668,
+    "lon": -49.2455,
+    "titulo": "Trecho com iluminação fraca após 19h perto de galpões fechados",
+    "descricao": "Os muros cegos deixam a calçada deserta à noite; comércio noturno ou fachada ativa melhoraria muito a segurança.",
+    "estado_imovel": null,
+    "autor": "Comerciante da 5ª Av.",
+    "confirmacoes": 3,
+    "status": "Verificado"
+  },
+  {
+    "tipo": "imovel_ocioso",
+    "bairro": "Setor Leste Universitário",
+    "polo": "Leste Botafogo",
+    "lat": -16.6761,
+    "lon": -49.2422,
+    "titulo": "Imóvel comercial fechado há +1 ano próximo à Praça Universitária",
+    "descricao": "Térreo amplo com potencial para café, gráfica rápida ou coworking compartilhado.",
+    "estado_imovel": "Retrofit leve",
+    "autor": "Corretor local",
+    "confirmacoes": 2,
+    "status": "Não verificado"
+  },
+  {
+    "tipo": "carencia",
+    "bairro": "Residencial Alice Barbosa",
+    "polo": "Campus Samambaia",
+    "lat": -16.5958,
+    "lon": -49.2698,
+    "titulo": "Demanda por farmácia 24h e minimercado no setor",
+    "descricao": "Bairro cresceu rápido com estudantes da UFG, mas ainda depende de deslocamento de carro para compras básicas.",
+    "estado_imovel": null,
+    "autor": "Associação de moradores",
+    "confirmacoes": 5,
+    "status": "Verificado"
+  },
+  {
+    "tipo": "lote_vazio",
+    "bairro": "Setor Leste Vila Nova",
+    "polo": "Leste Botafogo",
+    "lat": -16.6641,
+    "lon": -49.2412,
+    "titulo": "Lote baldio cercado há +3 anos na região da 10ª Avenida",
+    "descricao": "Terreno plano com água e energia na porta; moradores sugerem horta comunitária ou boxes temporários.",
+    "estado_imovel": "Retrofit leve",
+    "autor": "Morador da Vila Nova",
+    "confirmacoes": 3,
+    "status": "Verificado"
+  },
+  {
+    "tipo": "apartamento_vazio",
+    "bairro": "Vila Itatiaia",
+    "polo": "Campus Samambaia",
+    "lat": -16.6022,
+    "lon": -49.2528,
+    "titulo": "3 apartamentos vazios em prédio residencial próximo à UFG",
+    "descricao": "Unidades fechadas há mais de 1 ano por falta de divulgação transparente e garantias flexíveis para estudantes.",
+    "estado_imovel": "Pronto para uso",
+    "autor": "Síndico / Morador local",
+    "confirmacoes": 2,
+    "status": "Não verificado"
+  }
+]
