@@ -4,11 +4,13 @@ const cors = require('cors');
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
+const QRCode = require('qrcode');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const DATA_DIR = path.join(__dirname, 'data');
 
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
@@ -779,21 +781,45 @@ Dados: ${JSON.stringify({
   }
 });
 
-app.get('/api/share-info', (_req, res) => {
+function resolvePublicUrl(req) {
+  if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.trim();
+  if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL.trim();
   const urlFile = path.join(DATA_DIR, 'public_url.txt');
-  const publicUrl = fs.existsSync(urlFile)
-    ? fs.readFileSync(urlFile, 'utf-8').trim()
-    : `http://192.168.0.68:${PORT}`;
+  if (fs.existsSync(urlFile)) {
+    const saved = fs.readFileSync(urlFile, 'utf-8').trim();
+    if (saved) return saved;
+  }
+  const host = req.get('host');
+  if (host) return `${req.protocol}://${host}`;
+  return `http://localhost:${PORT}`;
+}
+
+app.get('/api/share-info', (req, res) => {
   res.json({
-    url: publicUrl,
-    has_qr: fs.existsSync(path.join(DATA_DIR, 'qrcode.png')),
+    url: resolvePublicUrl(req),
+    has_qr: true,
   });
 });
 
-app.get('/api/qrcode.png', (_req, res) => {
-  const qrFile = path.join(DATA_DIR, 'qrcode.png');
-  if (!fs.existsSync(qrFile)) return res.status(404).send('QR code não gerado.');
-  res.sendFile(qrFile);
+app.get('/api/qrcode.png', async (req, res) => {
+  try {
+    const url = resolvePublicUrl(req);
+    const pngBuffer = await QRCode.toBuffer(url, {
+      type: 'png',
+      width: 480,
+      margin: 2,
+      errorCorrectionLevel: 'H',
+      color: {
+        dark: '#163029',
+        light: '#FBFFF4',
+      },
+    });
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(pngBuffer);
+  } catch (err) {
+    res.status(500).send('Erro ao gerar QR code.');
+  }
 });
 
 // Serve built frontend in production / single-port tunnel mode

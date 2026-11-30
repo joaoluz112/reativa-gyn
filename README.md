@@ -53,3 +53,11 @@ Plataforma inteligente desenvolvida para o hackathon **"Redesenho urbano de espa
    ```bash
    python3 scripts/fetch_real_data.py
    ```
+
+## Deploy Gratuito e Permanente (Render)
+Este repositório já inclui [`render.yaml`](render.yaml) configurado para subir **frontend + backend + SQLite + QR Code dinâmico** em um único serviço gratuito no Render (Node 22):
+
+1. Acesse https://render.com/deploy?repo=https://github.com/joaoluz112/reativa-gyn (ou em **Render → New → Blueprint** e selecione `joaoluz112/reativa-gyn`).
+2. Clique em **Apply** e aguarde o build (~2 minutos).
+3. Ao finalizar, o Render gera sua URL fixa (ex.: `https://reativa-gyn.onrender.com`) e o botão **QR Code** no topo da plataforma já aponta automaticamente para esse endereço definitivo.
+
