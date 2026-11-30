@@ -18,8 +18,8 @@ export default function ReportModal({
   const [locStatus, setLocStatus] = useState('');
   const [bairroHint, setBairroHint] = useState('');
   const [geoResults, setGeoResults] = useState([]);
-  const [lat, setLat] = useState(-16.666);
-  const [lon, setLon] = useState(-49.244);
+  const [lat, setLat] = useState(-16.677);
+  const [lon, setLon] = useState(-49.2441);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
 

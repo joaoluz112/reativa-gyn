@@ -22,6 +22,7 @@ function loadJson(filename, fallback) {
 }
 
 let hexGeoJson = loadJson('hexagonos.geojson', { type: 'FeatureCollection', metadata: {}, features: [] });
+let perimetersGeoJson = loadJson('perimetros.geojson', { type: 'FeatureCollection', features: [] });
 let propertiesList = loadJson('imoveis.json', []);
 let climateData = loadJson('clima.json', {});
 let gazetteData = loadJson('diario_oficial.json', {});
@@ -147,9 +148,9 @@ function scoreHexagon(props, params, allReports, allProps) {
     tipo_espaco = 'todos',
   } = params;
 
-  // Relatos colaborativos próximos (até 750m)
+  // Relatos colaborativos próximos (até 380m — escala micro-urbana do Distrito de Inovação)
   const nearbyReports = allReports.filter(
-    (r) => haversineMeters(props.lat, props.lon, r.lat, r.lon) <= 750
+    (r) => haversineMeters(props.lat, props.lon, r.lat, r.lon) <= 380
   );
   const carenciasProximas = nearbyReports.filter((r) => r.tipo === 'carencia');
   const problemasProximos = nearbyReports.filter((r) => r.tipo === 'problema');
@@ -506,6 +507,7 @@ app.get('/api/overview', (_req, res) => {
   }));
   res.json({
     metadata: hexGeoJson.metadata,
+    perimetros: perimetersGeoJson,
     clima: climateData,
     diario_oficial: gazetteData,
     patrimonio: heritageGeoJson,

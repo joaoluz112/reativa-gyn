@@ -131,40 +131,40 @@ export default function App() {
         perfil: 'empresa',
         categoria: 'padaria',
         turno: 'dia',
-        orcamento: 3500,
-        polo: 'todos',
+        orcamento: 3600,
+        polo: 'Fase 01',
         prioridade: 'demanda',
         isLocal: false,
         deslocamento: 'onibus',
         tipo_espaco: 'todos',
       });
-      showToast('Exemplo: Ana buscando ponto para padaria.');
+      showToast('Exemplo: Ana buscando ponto para padaria na Fase 01.');
     } else if (persona === 'carlos') {
       setParams({
         perfil: 'empresa',
         categoria: 'lavanderia',
         turno: 'ambos',
         orcamento: 2200,
-        polo: 'Campus Samambaia',
+        polo: 'Fase 01',
         prioridade: 'custo',
         isLocal: true,
         deslocamento: 'onibus',
         tipo_espaco: 'lote_vazio',
       });
-      showToast('Exemplo: Carlos buscando lote vazio perto da UFG.');
+      showToast('Exemplo: Carlos buscando lote vazio modular na Fase 01 (Praça da Bíblia).');
     } else if (persona === 'lucas') {
       setParams({
         perfil: 'cidadao',
         categoria: 'moradia',
         turno: 'ambos',
-        orcamento: 2000,
-        polo: 'Centro & Universitário',
+        orcamento: 1800,
+        polo: 'Perímetro Ampliado',
         prioridade: 'acesso',
         isLocal: true,
         deslocamento: 'onibus',
         tipo_espaco: 'apartamento_vazio',
       });
-      showToast('Exemplo: Lucas buscando apartamento vazio no Centro / Universitário.');
+      showToast('Exemplo: Lucas buscando apartamento vazio no Setor Central (Distrito Ampliado).');
     }
     setFiltersOpen(false);
   };
@@ -226,13 +226,12 @@ export default function App() {
           </h1>
         </div>
 
-        {/* Center Polo Toggle */}
+        {/* Center Perimeter Toggle (Figura 04 — Distrito de Inovação) */}
         <div className="hidden items-center gap-1 rounded-xl border border-[#A3D1C6] bg-[#A3D1C6]/20 p-0.5 md:flex">
           {[
-            { id: 'todos', label: 'Todos' },
-            { id: 'Centro & Universitário', label: 'Centro & Univ.' },
-            { id: 'Leste Botafogo', label: 'Leste Botafogo' },
-            { id: 'Campus Samambaia', label: 'Samambaia' },
+            { id: 'todos', label: 'Distrito Completo' },
+            { id: 'Fase 01', label: 'Fase 01' },
+            { id: 'Perímetro Ampliado', label: 'Centro / Ampliado' },
           ].map((p) => (
             <button
               key={p.id}
@@ -405,10 +404,9 @@ export default function App() {
                       onChange={(e) => setParams((p) => ({ ...p, polo: e.target.value }))}
                       className="w-full rounded-xl border border-[#A3D1C6] bg-white px-2.5 py-1.5 text-xs"
                     >
-                      <option value="todos">Todos os Polos</option>
-                      <option value="Centro & Universitário">Centro &amp; Eixo Universitário</option>
-                      <option value="Leste Botafogo">Leste da Marginal Botafogo</option>
-                      <option value="Campus Samambaia">Região do Campus Samambaia</option>
+                      <option value="todos">Distrito de Inovação Completo</option>
+                      <option value="Fase 01">Polígono Fase 01 (Intervenção Direta)</option>
+                      <option value="Perímetro Ampliado">Perímetro Ampliado (Setor Central)</option>
                     </select>
                   </div>
 
@@ -517,8 +515,8 @@ export default function App() {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       <button type="button" onClick={() => applyPersona('ana')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Ana · Padaria</button>
-                      <button type="button" onClick={() => applyPersona('carlos')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Carlos · Lote UFG</button>
-                      <button type="button" onClick={() => applyPersona('lucas')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Lucas · Apto</button>
+                      <button type="button" onClick={() => applyPersona('carlos')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Carlos · Lote Fase 01</button>
+                      <button type="button" onClick={() => applyPersona('lucas')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Lucas · Apto Centro</button>
                     </div>
                   </div>
                 </div>
@@ -595,6 +593,7 @@ export default function App() {
           <main className="relative flex-1 overflow-hidden">
             <UrbanMap
               geojson={matchResult?.geojson}
+              perimetros={overview?.perimetros}
               properties={properties}
               reports={reports}
               heritage={overview?.patrimonio}

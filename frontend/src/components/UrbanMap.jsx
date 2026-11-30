@@ -9,10 +9,9 @@ import {
 } from 'lucide-react';
 
 const POLO_VIEWS = {
-  todos: { center: [-49.252, -16.648], zoom: 12.0 },
-  'Centro & Universitário': { center: [-49.252, -16.678], zoom: 13.4 },
-  'Leste Botafogo': { center: [-49.243, -16.661], zoom: 13.8 },
-  'Campus Samambaia': { center: [-49.256, -16.609], zoom: 13.1 },
+  todos: { center: [-49.2468, -16.6752], zoom: 14.3 },
+  'Fase 01': { center: [-49.2416, -16.6762], zoom: 15.0 },
+  'Perímetro Ampliado': { center: [-49.2535, -16.6745], zoom: 14.9 },
 };
 
 function escapeHtml(val) {
@@ -26,6 +25,7 @@ function escapeHtml(val) {
 
 export default function UrbanMap({
   geojson,
+  perimetros,
   properties,
   reports,
   heritage,
@@ -52,6 +52,7 @@ export default function UrbanMap({
 
   const [layers, setLayers] = useState({
     hexagons: true,
+    perimetros: true,
     comercial: true,
     vazios: true,
     reports: true,
@@ -117,6 +118,37 @@ export default function UrbanMap({
         paint: {
           'line-color': '#163029',
           'line-width': 3.2,
+        },
+      });
+
+      // Official Figura 04 Perimeters (Distrito de Inovação = azul sólido, Fase 01 = laranja tracejado)
+      map.addSource('perimetros', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'perimetro-distrito',
+        type: 'line',
+        source: 'perimetros',
+        filter: ['==', ['get', 'id'], 'distrito_inovacao'],
+        paint: {
+          'line-color': '#1D4ED8',
+          'line-width': 2.8,
+          'line-opacity': 0.9,
+        },
+      });
+
+      map.addLayer({
+        id: 'perimetro-fase01',
+        type: 'line',
+        source: 'perimetros',
+        filter: ['==', ['get', 'id'], 'fase_01'],
+        paint: {
+          'line-color': '#EA580C',
+          'line-width': 2.5,
+          'line-dasharray': [3, 2],
+          'line-opacity': 0.95,
         },
       });
 
@@ -221,6 +253,14 @@ export default function UrbanMap({
     if (src) src.setData(geojson);
   }, [geojson, mapReady]);
 
+  // Update Perimeters source (Figura 04)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !perimetros) return;
+    const src = map.getSource('perimetros');
+    if (src) src.setData(perimetros);
+  }, [perimetros, mapReady]);
+
   // Update Heritage source
   useEffect(() => {
     const map = mapRef.current;
@@ -258,6 +298,8 @@ export default function UrbanMap({
     if (map.getLayer('hex-fill')) map.setLayoutProperty('hex-fill', 'visibility', layers.hexagons ? 'visible' : 'none');
     if (map.getLayer('hex-outline')) map.setLayoutProperty('hex-outline', 'visibility', layers.hexagons ? 'visible' : 'none');
     if (map.getLayer('hex-selected')) map.setLayoutProperty('hex-selected', 'visibility', layers.hexagons ? 'visible' : 'none');
+    if (map.getLayer('perimetro-distrito')) map.setLayoutProperty('perimetro-distrito', 'visibility', layers.perimetros ? 'visible' : 'none');
+    if (map.getLayer('perimetro-fase01')) map.setLayoutProperty('perimetro-fase01', 'visibility', layers.perimetros ? 'visible' : 'none');
     if (map.getLayer('heritage-fill')) map.setLayoutProperty('heritage-fill', 'visibility', layers.heritage ? 'visible' : 'none');
     if (map.getLayer('heritage-points')) map.setLayoutProperty('heritage-points', 'visibility', layers.heritage ? 'visible' : 'none');
   }, [layers, mapReady]);
@@ -419,7 +461,8 @@ export default function UrbanMap({
             </div>
             <div className="space-y-2 text-xs">
               {[
-                { key: 'hexagons', label: 'Mapa de Match (Hexágonos)' },
+                { key: 'hexagons', label: 'Micro-polígonos de Match' },
+                { key: 'perimetros', label: 'Perímetros (Distrito & Fase 01)' },
                 { key: 'vazios', label: `Lotes & Aptos Vazios (${vaziosCount})` },
                 { key: 'comercial', label: `Comerciais & Galpões (${comercialCount})` },
                 { key: 'reports', label: `Relatos da Comunidade (${reports?.length || 0})` },
@@ -474,16 +517,16 @@ export default function UrbanMap({
         {legendExpanded && (
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#A3D1C6]/50 pt-2 text-[11px] text-[#4A665E]">
             <span className="flex items-center gap-1">
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-dashed border-[#FBFFF4] bg-[#3D8D7A] text-[9px] font-extrabold text-[#FBFFF4]">L</span> Lote vazio
+              <span className="inline-block h-0.5 w-3.5 bg-[#1D4ED8]" /> Distrito
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-[#B3D8A8] bg-[#163029] text-[9px] font-extrabold text-[#FBFFF4]">A</span> Apto vazio
+              <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#EA580C]" /> Fase 01
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#3D8D7A]" /> Pronto
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-dashed border-[#FBFFF4] bg-[#3D8D7A] text-[9px] font-extrabold text-[#FBFFF4]">L</span> Lote
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#D97706]" /> Retrofit
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-[#B3D8A8] bg-[#163029] text-[9px] font-extrabold text-[#FBFFF4]">A</span> Apto
             </span>
             <span className="flex items-center gap-1">
               <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-[#0284C7] bg-[#FBFFF4]" /> Relato
