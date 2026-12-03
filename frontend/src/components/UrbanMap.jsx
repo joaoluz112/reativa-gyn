@@ -336,6 +336,10 @@ export default function UrbanMap({
         if (isVazio && !layers.vazios) return;
         if (!isVazio && !layers.comercial) return;
 
+        // Outer wrapper owned exclusively by MapLibre (transform translate); inner button handles hover scale safely
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText = 'cursor: pointer;';
+
         const el = document.createElement('button');
         el.type = 'button';
         const catLabel =
@@ -363,18 +367,26 @@ export default function UrbanMap({
           background: ${bg}; color: #FBFFF4; border: ${borderStyle};
           box-shadow: 0 3px 10px rgba(22,48,41,0.28);
           display: flex; align-items: center; justify-content: center;
-          font-size: 11px; font-weight: 800; cursor: pointer; transition: transform 150ms ease;
+          font-size: 11px; font-weight: 800; cursor: pointer;
+          transition: transform 150ms ease, box-shadow 150ms ease;
         `;
         el.textContent =
           cat === 'lote_vazio' ? 'L' : cat === 'apartamento_vazio' ? 'A' : prop.compartilhavel ? '⬡' : '⌂';
-        el.onmouseenter = () => (el.style.transform = 'scale(1.16)');
-        el.onmouseleave = () => (el.style.transform = 'scale(1)');
+        el.onmouseenter = () => {
+          el.style.transform = 'scale(1.18)';
+          el.style.boxShadow = '0 6px 16px rgba(22,48,41,0.38)';
+        };
+        el.onmouseleave = () => {
+          el.style.transform = 'scale(1)';
+          el.style.boxShadow = '0 3px 10px rgba(22,48,41,0.28)';
+        };
         el.onclick = (ev) => {
           ev.stopPropagation();
           onSelectProperty(prop);
         };
+        wrapper.appendChild(el);
         markersRef.current.push(
-          new maplibregl.Marker({ element: el }).setLngLat([prop.lon, prop.lat]).addTo(map)
+          new maplibregl.Marker({ element: wrapper }).setLngLat([prop.lon, prop.lat]).addTo(map)
         );
       });
     }
@@ -382,6 +394,9 @@ export default function UrbanMap({
     if (layers.reports && reports?.length) {
       reports.forEach((rep) => {
         if (polo !== 'todos' && rep.polo !== polo) return;
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText = 'cursor: pointer;';
+
         const el = document.createElement('button');
         el.type = 'button';
         el.title = `[Colaborativo] ${rep.titulo}`;
@@ -394,8 +409,11 @@ export default function UrbanMap({
           box-shadow: 0 2px 8px rgba(22,48,41,0.22);
           display: flex; align-items: center; justify-content: center;
           font-size: 10px; font-weight: 800; cursor: pointer;
+          transition: transform 150ms ease;
         `;
         el.textContent = rep.tipo === 'problema' ? '!' : isLotRep ? 'L' : isAptRep ? 'A' : '+';
+        el.onmouseenter = () => (el.style.transform = 'scale(1.18)');
+        el.onmouseleave = () => (el.style.transform = 'scale(1)');
         el.onclick = (ev) => {
           ev.stopPropagation();
           if (geojson?.features?.length) {
@@ -412,8 +430,9 @@ export default function UrbanMap({
             onSelectHex(best);
           }
         };
+        wrapper.appendChild(el);
         markersRef.current.push(
-          new maplibregl.Marker({ element: el }).setLngLat([rep.lon, rep.lat]).addTo(map)
+          new maplibregl.Marker({ element: wrapper }).setLngLat([rep.lon, rep.lat]).addTo(map)
         );
       });
     }
