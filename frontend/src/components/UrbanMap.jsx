@@ -105,8 +105,8 @@ export default function UrbanMap({
         source: 'hexagons',
         paint: {
           'line-color': '#3D8D7A',
-          'line-width': 1.1,
-          'line-opacity': 0.65,
+          'line-width': 0.75,
+          'line-opacity': 0.55,
         },
       });
 

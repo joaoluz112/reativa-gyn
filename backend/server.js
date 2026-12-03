@@ -308,57 +308,57 @@ function scoreHexagon(props, params, allReports, allProps) {
   if (perfil === 'empresa' || categoria !== 'moradia') {
     if (catCount === 0) {
       pros.push({
-        texto: `Alta lacuna de oferta: nenhum estabelecimento de ${catLabel} mapeado num raio de 580 m.`,
+        texto: `Alta lacuna de oferta: nenhum estabelecimento de ${catLabel} mapeado num raio de 220 m.`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     } else if (catCount === 1) {
       pros.push({
-        texto: `Alta lacuna de oferta: apenas 1 estabelecimento de ${catLabel} mapeado num raio de 580 m.`,
+        texto: `Alta lacuna de oferta: apenas 1 estabelecimento de ${catLabel} mapeado num raio de 220 m.`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     } else if (catCount >= 5) {
       contras.push({
-        texto: `Concorrência mais alta: ${catCount} estabelecimentos de ${catLabel} já atuam num raio de 580 m.`,
+        texto: `Concorrência mais alta: ${catCount} estabelecimentos de ${catLabel} já atuam num raio de 220 m.`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     } else {
       pros.push({
         texto: `Equilíbrio de mercado: ${catCount} pontos de ${catLabel} na vizinhança indicam demanda ativa sem saturação.`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     }
   } else {
     // Cidadão focado em moradia
     if (servicosEssenciaisCount >= 4) {
       pros.push({
-        texto: `Boa rede de conveniência a pé: ${servicosEssenciaisCount} serviços essenciais (mercados, farmácias, padarias e clínicas) em 580 m.`,
+        texto: `Boa rede de conveniência a pé: ${servicosEssenciaisCount} serviços essenciais (mercados, farmácias, padarias e clínicas) em 220 m.`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     } else {
       contras.push({
-        texto: `Oferta reduzida de serviços essenciais no raio imediato (${servicosEssenciaisCount} mapeados em 580 m).`,
+        texto: `Oferta reduzida de serviços essenciais no raio imediato (${servicosEssenciaisCount} mapeados em 220 m).`,
         origem: 'Oficial',
-        fonte: 'OpenStreetMap / Overpass',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     }
   }
 
-  if (props.pontos_onibus >= 4) {
+  if (props.pontos_onibus >= 2) {
     pros.push({
-      texto: `Boa conectividade por transporte: ${props.pontos_onibus} pontos de ônibus mapeados no entorno.`,
+      texto: `Boa conectividade por transporte: ${props.pontos_onibus} pontos de ônibus mapeados em até 280 m.`,
       origem: 'Oficial',
-      fonte: 'OpenStreetMap / Overpass',
+      fonte: 'OpenStreetMap / Eixo Anhanguera',
     });
   } else {
     contras.push({
-      texto: `Oferta limitada de paradas de ônibus mapeadas (${props.pontos_onibus} no raio de 580 m).`,
+      texto: `Oferta limitada de paradas de ônibus mapeadas (${props.pontos_onibus} no raio imediato de 280 m).`,
       origem: 'Oficial',
-      fonte: 'OpenStreetMap / Overpass',
+      fonte: 'OpenStreetMap / Eixo Anhanguera',
     });
   }
 
@@ -441,11 +441,11 @@ function scoreHexagon(props, params, allReports, allProps) {
 
   // Garante a camada de transparência: toda área deve exibir ao menos 1 ponto de atenção real
   if (contras.length === 0) {
-    if (props.polo === 'Campus Samambaia') {
+    if (props.polo === 'Fase 01') {
       contras.push({
-        texto: 'Sazonalidade acadêmica: demanda estudantil cai nas férias da UFG — diversifique para moradores do entorno.',
+        texto: 'Sazonalidade acadêmica: movimento estudantil oscila nas férias da UFG/PUC — diversifique para moradores do entorno.',
         origem: 'Estimado',
-        fonte: 'Dinâmica urbana regional',
+        fonte: 'Dinâmica urbana do Centro Universitário',
       });
     }
     contras.push({
@@ -632,8 +632,8 @@ app.post('/api/reports', (req, res) => {
   }
 
   const nearest = findNearestHex(numLat, numLon);
-  const bairro = req.body.bairro || (nearest ? nearest.bairro : 'Região Leste / Samambaia');
-  const polo = req.body.polo || (nearest ? nearest.polo : 'Leste Botafogo');
+  const bairro = req.body.bairro || (nearest ? nearest.bairro : 'Centro Universitário');
+  const polo = req.body.polo || (nearest ? nearest.polo : 'Fase 01');
 
   const stmt = db.prepare(`
     INSERT INTO reports (tipo, bairro, polo, lat, lon, titulo, descricao, estado_imovel, autor, confirmacoes, status)

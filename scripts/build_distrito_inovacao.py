@@ -330,8 +330,8 @@ def main():
                 "is_night": raw_type in NIGHT_CATEGORIES,
             })
 
-    # Gera grade densa de micro-hexágonos (raio = 78 m ≈ 1 quadra) rigorosamente dentro do Polígono Azul
-    radius_m = 78
+    # Gera grade densa de micro-hexágonos (raio = 45 m ≈ meia quadra) rigorosamente dentro do Polígono Azul
+    radius_m = 45
     dlat_step = (radius_m * math.sqrt(3)) / 111320.0
     dlon_step = (radius_m * 1.5) / (111320.0 * math.cos(math.radians(-16.675)))
 
@@ -347,10 +347,10 @@ def main():
                 idx += 1
                 in_fase01 = point_in_polygon(lon, lat, FASE01_POLYGON)
                 sz = classify_subzone(lat, lon, in_fase01)
-                h3_id = f"di_h10_{idx:03d}"
+                h3_id = f"cu_h11_{idx:03d}"
 
-                # Raio de influência micro-urbano (260 m = ~3 min a pé, ideal para quadras)
-                search_r = 260
+                # Raio de influência de micro-quadra (220 m = ~2-3 min a pé)
+                search_r = 220
                 cat_counts = {c: 0 for c in CATEGORY_MAP.keys()}
                 local_biz = []
                 day_pois = 0
@@ -370,29 +370,29 @@ def main():
                         if p["name"] and len(local_biz) < 5 and p["raw_type"] not in {"parking", "toilets", "bench"}:
                             local_biz.append({"nome": p["name"], "tipo": p["raw_type"], "distancia_m": round(d)})
 
-                # Para pontos de ônibus/estacionamento/verde usa raio caminhável de 320m
-                n_bus = sum(1 for b in bus_stops if haversine_m(lat, lon, b[0], b[1]) <= 340)
-                n_park = sum(1 for pk in parkings if haversine_m(lat, lon, pk[0], pk[1]) <= 340)
-                n_lit = sum(1 for lr in lit_roads if haversine_m(lat, lon, lr[0], lr[1]) <= 320)
-                n_green = sum(1 for g in parks if haversine_m(lat, lon, g[0], g[1]) <= 340)
-                near_iphan = [ip[2] for ip in iphan_pts if haversine_m(lat, lon, ip[0], ip[1]) <= 450]
+                # Pontos de ônibus, estacionamentos e áreas verdes no raio caminhável imediato (280 m)
+                n_bus = sum(1 for b in bus_stops if haversine_m(lat, lon, b[0], b[1]) <= 280)
+                n_park = sum(1 for pk in parkings if haversine_m(lat, lon, pk[0], pk[1]) <= 280)
+                n_lit = sum(1 for lr in lit_roads if haversine_m(lat, lon, lr[0], lr[1]) <= 260)
+                n_green = sum(1 for g in parks if haversine_m(lat, lon, g[0], g[1]) <= 280)
+                near_iphan = [ip[2] for ip in iphan_pts if haversine_m(lat, lon, ip[0], ip[1]) <= 400]
 
-                # Área aproximada do micro-hexágono (~0.034 km²) -> população no raio caminhável (~0.21 km²)
-                pop_micro = round(sz["pop_dens"] * 0.21)
+                # Área de influência imediata (~0.15 km²)
+                pop_micro = round(sz["pop_dens"] * 0.15)
 
-                # Micro-variação espacial suave baseada em distância real aos eixos estruturantes
+                # Micro-variação espacial baseada em distância real aos eixos estruturantes
                 dist_praca_univ = haversine_m(lat, lon, -16.6770, -49.2441)
                 dist_anhanguera = abs(lat - (-16.6716)) * 111320
                 dist_goias = abs(lon - (-49.2585)) * 106500
 
-                fluxo_dia = min(1.0, round(0.32 + day_pois * 0.08 + n_bus * 0.07 + max(0, 0.22 - dist_anhanguera / 2800), 2))
-                fluxo_noite = min(1.0, round(0.14 + night_pois * 0.11 + (0.24 if dist_praca_univ < 420 else 0.05) + (0.14 if lon > -49.239 else 0.0) - (0.08 if dist_goias < 250 else 0.0), 2))
+                fluxo_dia = min(1.0, round(0.30 + day_pois * 0.085 + n_bus * 0.08 + max(0, 0.24 - dist_anhanguera / 2400), 2))
+                fluxo_noite = min(1.0, round(0.14 + night_pois * 0.12 + (0.25 if dist_praca_univ < 380 else 0.04) + (0.14 if lon > -49.239 else 0.0) - (0.08 if dist_goias < 220 else 0.0), 2))
                 fluxo_noite = max(0.12, fluxo_noite)
 
-                iluminacao = min(1.0, round(0.38 + n_lit * 0.09 + fluxo_noite * 0.32, 2))
-                estacionamento = min(1.0, round(0.36 + n_park * 0.14, 2))
-                acesso_transporte = min(1.0, round(0.28 + n_bus * 0.12 + max(0, 0.22 - dist_anhanguera / 2500), 2))
-                conforto_termico = min(1.0, round(0.46 + n_green * 0.12, 2))
+                iluminacao = min(1.0, round(0.38 + n_lit * 0.10 + fluxo_noite * 0.32, 2))
+                estacionamento = min(1.0, round(0.35 + n_park * 0.15, 2))
+                acesso_transporte = min(1.0, round(0.26 + n_bus * 0.13 + max(0, 0.24 - dist_anhanguera / 2200), 2))
+                conforto_termico = min(1.0, round(0.45 + n_green * 0.13, 2))
 
                 infra_score = round(acesso_transporte * 0.5 + estacionamento * 0.25 + conforto_termico * 0.25, 2)
                 uso_atual = round(fluxo_dia * 0.5 + fluxo_noite * 0.5, 2)
@@ -403,8 +403,8 @@ def main():
 
                 lacunas = {}
                 for c, cnt in cat_counts.items():
-                    demanda_base = (pop_micro / 1550.0) * (0.65 + 0.35 * fluxo_dia)
-                    gap = demanda_base / (1.0 + cnt * 0.9)
+                    demanda_base = (pop_micro / 1150.0) * (0.65 + 0.35 * fluxo_dia)
+                    gap = demanda_base / (1.0 + cnt * 0.95)
                     lacunas[c] = round(min(1.0, max(0.18, gap * 0.82)), 2)
 
                 hex_features.append({
@@ -439,15 +439,6 @@ def main():
                         "risco_gentrificacao": risco_gent,
                         "patrimonio_iphan": near_iphan[:3],
                         "ecossistema_local": local_biz,
-                        "fontes": {
-                            "pois_e_categorias": "Oficial (OpenStreetMap + Marcos TerritórIA)",
-                            "pontos_onibus": "Oficial (OpenStreetMap / Eixo Anhanguera)",
-                            "patrimonio": "Oficial (IPHAN GeoServer WFS)",
-                            "clima": "Oficial (Open-Meteo Archive)",
-                            "diario_oficial": "Oficial (Querido Diário / OKBR)",
-                            "fluxo_dia_noite": "Estimado (heurística micro-urbana por categoria)",
-                            "imoveis_e_carencias": "Colaborativo (moradores e corretores locais)",
-                        },
                     },
                 })
             lat += dlat_step
@@ -458,12 +449,21 @@ def main():
         "type": "FeatureCollection",
         "metadata": {
             "generated_at": datetime.now().isoformat(),
-            "municipality": "Goiânia (IBGE 5208707) — Distrito de Inovação (Figura 04)",
+            "municipality": "Goiânia (IBGE 5208707) — Região Centro Universitário",
             "polos": ["Fase 01", "Perímetro Ampliado"],
             "hex_radius_m": radius_m,
             "hex_count": len(hex_features),
             "fase01_hex_count": sum(1 for f in hex_features if f["properties"]["fase_01"]),
             "osm_elements_loaded": len(osm_elements),
+            "fontes": {
+                "pois_e_categorias": "Oficial (OpenStreetMap + Marcos TerritórIA)",
+                "pontos_onibus": "Oficial (OpenStreetMap / Eixo Anhanguera)",
+                "patrimonio": "Oficial (IPHAN GeoServer WFS)",
+                "clima": "Oficial (Open-Meteo Archive)",
+                "diario_oficial": "Oficial (Querido Diário / OKBR)",
+                "fluxo_dia_noite": "Estimado (heurística micro-urbana por categoria)",
+                "imoveis_e_carencias": "Colaborativo (moradores e corretores locais)",
+            },
         },
         "features": hex_features,
     }

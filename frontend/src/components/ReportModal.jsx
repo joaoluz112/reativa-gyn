@@ -270,7 +270,7 @@ export default function ReportModal({
                       : tipo === 'imovel_ocioso'
                         ? 'Ex: Galpão fechado há 2 anos perto da Av. Independência'
                         : tipo === 'carencia'
-                          ? 'Ex: Falta lavanderia e padaria na Vila Itatiaia'
+                          ? 'Ex: Falta lavanderia e padaria perto da Praça Universitária'
                           : 'Ex: Rua escura à noite próximo à Praça Universitária'
                 }
                 className="w-full rounded-xl border border-[#A3D1C6] bg-white px-3 py-2 text-xs outline-none focus:border-[#3D8D7A]"

@@ -35,7 +35,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6761,
     "lon": -49.2435,
-    "h3_id": "di_h10_108",
+    "h3_id": "cu_h11_316",
     "bairro": "Fase 01 · Entorno Praça Universitária",
     "polo": "Fase 01"
   },
@@ -73,7 +73,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6793,
     "lon": -49.2436,
-    "h3_id": "di_h10_097",
+    "h3_id": "cu_h11_311",
     "bairro": "Fase 01 · Eixo PUC / Rua 240",
     "polo": "Fase 01"
   },
@@ -113,7 +113,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6746,
     "lon": -49.2368,
-    "h3_id": "di_h10_144",
+    "h3_id": "cu_h11_437",
     "bairro": "Fase 01 · Estádio OBA / Praça da Bíblia",
     "polo": "Fase 01"
   },
@@ -153,7 +153,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6731,
     "lon": -49.2442,
-    "h3_id": "di_h10_102",
+    "h3_id": "cu_h11_306",
     "bairro": "Fase 01 · Hospital das Clínicas / UFG",
     "polo": "Fase 01"
   },
@@ -191,7 +191,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6754,
     "lon": -49.2572,
-    "h3_id": "di_h10_012",
+    "h3_id": "cu_h11_035",
     "bairro": "Distrito Centro · Av. Goiás / Art Déco",
     "polo": "Perímetro Ampliado"
   },
@@ -231,7 +231,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6736,
     "lon": -49.2548,
-    "h3_id": "di_h10_028",
+    "h3_id": "cu_h11_085",
     "bairro": "Distrito Centro · Av. Goiás / Art Déco",
     "polo": "Perímetro Ampliado"
   },
@@ -271,7 +271,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6768,
     "lon": -49.2506,
-    "h3_id": "di_h10_051",
+    "h3_id": "cu_h11_163",
     "bairro": "Distrito Centro · Marginal Botafogo / Rua 10",
     "polo": "Perímetro Ampliado"
   },
@@ -308,7 +308,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6715,
     "lon": -49.2422,
-    "h3_id": "di_h10_120",
+    "h3_id": "cu_h11_351",
     "bairro": "Distrito Norte · Eixo Anhanguera / Rua 227",
     "polo": "Perímetro Ampliado"
   },
@@ -348,7 +348,7 @@
     "fonte": "Colaborativo",
     "lat": -16.6712,
     "lon": -49.2546,
-    "h3_id": "di_h10_030",
+    "h3_id": "cu_h11_089",
     "bairro": "Distrito Centro · Av. Goiás / Art Déco",
     "polo": "Perímetro Ampliado"
   }

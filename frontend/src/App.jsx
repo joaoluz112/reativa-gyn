@@ -226,12 +226,12 @@ export default function App() {
           </h1>
         </div>
 
-        {/* Center Perimeter Toggle (Figura 04 — Distrito de Inovação) */}
+        {/* Center Perimeter Toggle (Região Centro Universitário) */}
         <div className="hidden items-center gap-1 rounded-xl border border-[#A3D1C6] bg-[#A3D1C6]/20 p-0.5 md:flex">
           {[
-            { id: 'todos', label: 'Distrito Completo' },
+            { id: 'todos', label: 'Centro Universitário' },
             { id: 'Fase 01', label: 'Fase 01' },
-            { id: 'Perímetro Ampliado', label: 'Centro / Ampliado' },
+            { id: 'Perímetro Ampliado', label: 'Centro Histórico' },
           ].map((p) => (
             <button
               key={p.id}
