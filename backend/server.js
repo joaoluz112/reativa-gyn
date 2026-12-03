@@ -4,6 +4,7 @@ const cors = require('cors');
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
+const { createClient } = require('@supabase/supabase-js');
 const QRCode = require('qrcode');
 
 const app = express();
@@ -29,58 +30,67 @@ let gazetteData = loadJson('diario_oficial.json', {});
 let heritageGeoJson = loadJson('patrimonio.geojson', { type: 'FeatureCollection', features: [] });
 const seedReports = loadJson('seed_reports.json', []);
 
-// --- SQLite Setup (Node 22 native node:sqlite) ---
-const db = new DatabaseSync(path.join(DATA_DIR, 'reativa_gyn.db'));
+// --- Storage Setup: Supabase Postgres (when configured) or local SQLite fallback ---
+const SUPABASE_URL = process.env.SUPABASE_URL?.trim();
+const SUPABASE_KEY = process.env.SUPABASE_KEY?.trim();
+const supabase =
+  SUPABASE_URL && SUPABASE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } })
+    : null;
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS reports (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    tipo TEXT NOT NULL,
-    bairro TEXT NOT NULL,
-    polo TEXT NOT NULL,
-    lat REAL NOT NULL,
-    lon REAL NOT NULL,
-    titulo TEXT NOT NULL,
-    descricao TEXT NOT NULL,
-    estado_imovel TEXT,
-    autor TEXT NOT NULL,
-    confirmacoes INTEGER DEFAULT 1,
-    status TEXT DEFAULT 'Não verificado',
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-
-  CREATE TABLE IF NOT EXISTS interests (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    property_id TEXT NOT NULL,
-    nome TEXT NOT NULL,
-    contato TEXT NOT NULL,
-    perfil TEXT NOT NULL,
-    uso_compartilhado INTEGER DEFAULT 0,
-    mensagem TEXT,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-`);
-
-const reportCountRow = db.prepare('SELECT COUNT(*) as c FROM reports').get();
-if (reportCountRow.c === 0 && seedReports.length > 0) {
-  const ins = db.prepare(`
-    INSERT INTO reports (tipo, bairro, polo, lat, lon, titulo, descricao, estado_imovel, autor, confirmacoes, status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  for (const r of seedReports) {
-    ins.run(
-      r.tipo,
-      r.bairro,
-      r.polo,
-      r.lat,
-      r.lon,
-      r.titulo,
-      r.descricao,
-      r.estado_imovel || null,
-      r.autor || 'Morador local',
-      r.confirmacoes || 1,
-      r.status || 'Não verificado'
+let sqliteDb = null;
+if (!supabase) {
+  sqliteDb = new DatabaseSync(path.join(DATA_DIR, 'reativa_gyn.db'));
+  sqliteDb.exec(`
+    CREATE TABLE IF NOT EXISTS reports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      tipo TEXT NOT NULL,
+      bairro TEXT NOT NULL,
+      polo TEXT NOT NULL,
+      lat REAL NOT NULL,
+      lon REAL NOT NULL,
+      titulo TEXT NOT NULL,
+      descricao TEXT NOT NULL,
+      estado_imovel TEXT,
+      autor TEXT NOT NULL,
+      confirmacoes INTEGER DEFAULT 1,
+      status TEXT DEFAULT 'Não verificado',
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS interests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      property_id TEXT NOT NULL,
+      nome TEXT NOT NULL,
+      contato TEXT NOT NULL,
+      perfil TEXT NOT NULL,
+      uso_compartilhado INTEGER DEFAULT 0,
+      mensagem TEXT,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
+  const reportCountRow = sqliteDb.prepare('SELECT COUNT(*) as c FROM reports').get();
+  if (reportCountRow.c === 0 && seedReports.length > 0) {
+    const ins = sqliteDb.prepare(`
+      INSERT INTO reports (tipo, bairro, polo, lat, lon, titulo, descricao, estado_imovel, autor, confirmacoes, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const r of seedReports) {
+      ins.run(
+        r.tipo,
+        r.bairro,
+        r.polo,
+        r.lat,
+        r.lon,
+        r.titulo,
+        r.descricao,
+        r.estado_imovel || null,
+        r.autor || 'Morador local',
+        r.confirmacoes || 1,
+        r.status || 'Não verificado'
+      );
+    }
   }
 }
 
@@ -125,15 +135,124 @@ const CATEGORY_LABELS = {
   moradia: 'Moradia / Qualidade de Vida',
 };
 
-function getAllReports() {
-  return db.prepare('SELECT * FROM reports ORDER BY id DESC').all();
+async function getAllReports() {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('reports')
+      .select('*')
+      .order('id', { ascending: false });
+    if (error) throw new Error(`Supabase reports select: ${error.message}`);
+    return data || [];
+  }
+  return sqliteDb.prepare('SELECT * FROM reports ORDER BY id DESC').all();
 }
 
-function getInterestCounts() {
-  const rows = db.prepare('SELECT property_id, COUNT(*) as c FROM interests GROUP BY property_id').all();
+async function getInterestCounts() {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('property_interest_counts')
+      .select('property_id, total_count');
+    if (error) throw new Error(`Supabase counts select: ${error.message}`);
+    const map = {};
+    for (const r of data || []) map[r.property_id] = Number(r.total_count) || 0;
+    return map;
+  }
+  const rows = sqliteDb.prepare('SELECT property_id, COUNT(*) as c FROM interests GROUP BY property_id').all();
   const map = {};
   for (const r of rows) map[r.property_id] = r.c;
   return map;
+}
+
+async function insertReport(payload) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('reports')
+      .insert(payload)
+      .select('*')
+      .single();
+    if (error) throw new Error(`Supabase reports insert: ${error.message}`);
+    return data;
+  }
+  const stmt = sqliteDb.prepare(`
+    INSERT INTO reports (tipo, bairro, polo, lat, lon, titulo, descricao, estado_imovel, autor, confirmacoes, status)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'Não verificado')
+  `);
+  const info = stmt.run(
+    payload.tipo,
+    payload.bairro,
+    payload.polo,
+    payload.lat,
+    payload.lon,
+    payload.titulo,
+    payload.descricao,
+    payload.estado_imovel,
+    payload.autor
+  );
+  return sqliteDb.prepare('SELECT * FROM reports WHERE id = ?').get(Number(info.lastInsertRowid));
+}
+
+async function confirmReportById(id) {
+  if (supabase) {
+    const { data: existing, error: selErr } = await supabase
+      .from('reports')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+    if (selErr) throw new Error(`Supabase report lookup: ${selErr.message}`);
+    if (!existing) return null;
+
+    const newCount = existing.confirmacoes + 1;
+    const newStatus = newCount >= 3 ? 'Verificado' : existing.status;
+    const { data: updated, error: updErr } = await supabase
+      .from('reports')
+      .update({ confirmacoes: newCount, status: newStatus })
+      .eq('id', id)
+      .select('*')
+      .single();
+    if (updErr) throw new Error(`Supabase report update: ${updErr.message}`);
+    return updated;
+  }
+  const existing = sqliteDb.prepare('SELECT * FROM reports WHERE id = ?').get(id);
+  if (!existing) return null;
+  const newCount = existing.confirmacoes + 1;
+  const newStatus = newCount >= 3 ? 'Verificado' : existing.status;
+  sqliteDb.prepare('UPDATE reports SET confirmacoes = ?, status = ? WHERE id = ?').run(newCount, newStatus, id);
+  return sqliteDb.prepare('SELECT * FROM reports WHERE id = ?').get(id);
+}
+
+async function insertInterest(payload) {
+  if (supabase) {
+    const { error } = await supabase.from('interests').insert({
+      property_id: payload.property_id,
+      nome: payload.nome,
+      contato: payload.contato,
+      perfil: payload.perfil,
+      uso_compartilhado: Boolean(payload.uso_compartilhado),
+      mensagem: payload.mensagem,
+    });
+    if (error) throw new Error(`Supabase interest insert: ${error.message}`);
+
+    const { data: countRow } = await supabase
+      .from('property_interest_counts')
+      .select('total_count')
+      .eq('property_id', payload.property_id)
+      .maybeSingle();
+    return { id: null, count: Number(countRow?.total_count) || 1 };
+  }
+  const stmt = sqliteDb.prepare(`
+    INSERT INTO interests (property_id, nome, contato, perfil, uso_compartilhado, mensagem)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `);
+  const info = stmt.run(
+    payload.property_id,
+    payload.nome,
+    payload.contato,
+    payload.perfil,
+    payload.uso_compartilhado ? 1 : 0,
+    payload.mensagem
+  );
+  const count = sqliteDb.prepare('SELECT COUNT(*) as c FROM interests WHERE property_id = ?').get(payload.property_id).c;
+  return { id: Number(info.lastInsertRowid), count };
 }
 
 function scoreHexagon(props, params, allReports, allProps) {
@@ -487,184 +606,214 @@ function scoreHexagon(props, params, allReports, allProps) {
 
 // --- API Routes ---
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'Reativa GYN API',
-    hexagons: hexGeoJson.features.length,
-    properties: propertiesList.length,
-    reports: getAllReports().length,
-    gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
-    data_generated_at: hexGeoJson.metadata?.generated_at || null,
-  });
-});
-
-app.get('/api/overview', (_req, res) => {
-  const interestCounts = getInterestCounts();
-  const enrichedProps = propertiesList.map((p) => ({
-    ...p,
-    interessados: interestCounts[p.id] || 0,
-  }));
-  res.json({
-    metadata: hexGeoJson.metadata,
-    perimetros: perimetersGeoJson,
-    clima: climateData,
-    diario_oficial: gazetteData,
-    patrimonio: heritageGeoJson,
-    imoveis: enrichedProps,
-    reportes: getAllReports(),
-    categorias: CATEGORY_LABELS,
-  });
-});
-
-app.post('/api/match', (req, res) => {
-  const params = req.body || {};
-  const poloFilter = params.polo || 'todos';
-  const allReports = getAllReports();
-  const interestCounts = getInterestCounts();
-  const enrichedProps = propertiesList.map((p) => ({
-    ...p,
-    interessados: interestCounts[p.id] || 0,
-  }));
-
-  const scoredFeatures = hexGeoJson.features
-    .filter((f) => poloFilter === 'todos' || f.properties.polo === poloFilter)
-    .map((f) => ({
-      ...f,
-      properties: scoreHexagon(f.properties, params, allReports, enrichedProps),
-    }));
-
-  // Ordena por match_score decrescente e seleciona Top 3 de bairros distintos (para diversidade útil)
-  const sorted = [...scoredFeatures].sort(
-    (a, b) => b.properties.match_score - a.properties.match_score
-  );
-  const top3 = [];
-  const seenBairros = new Set();
-  for (const feat of sorted) {
-    if (!seenBairros.has(feat.properties.bairro)) {
-      seenBairros.add(feat.properties.bairro);
-      const imoveisDoLocal = enrichedProps.filter(
-        (im) => im.bairro === feat.properties.bairro
-      );
-      top3.push({
-        ...feat.properties,
-        imoveis: imoveisDoLocal,
-      });
-    }
-    if (top3.length === 3) break;
+app.get('/api/health', async (_req, res) => {
+  try {
+    const allReports = await getAllReports();
+    res.json({
+      status: 'ok',
+      service: 'Reativa GYN API',
+      storage: supabase ? 'supabase' : 'sqlite',
+      hexagons: hexGeoJson.features.length,
+      properties: propertiesList.length,
+      reports: allReports.length,
+      gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
+      data_generated_at: hexGeoJson.metadata?.generated_at || null,
+    });
+  } catch (err) {
+    res.status(500).json({ status: 'error', error: err.message });
   }
-
-  res.json({
-    params,
-    geojson: {
-      type: 'FeatureCollection',
-      features: scoredFeatures,
-    },
-    top3,
-    total_areas: scoredFeatures.length,
-  });
 });
 
-app.get('/api/properties', (_req, res) => {
-  const interestCounts = getInterestCounts();
-  res.json(
-    propertiesList.map((p) => ({
+app.get('/api/overview', async (_req, res) => {
+  try {
+    const [interestCounts, allReports] = await Promise.all([getInterestCounts(), getAllReports()]);
+    const enrichedProps = propertiesList.map((p) => ({
       ...p,
       interessados: interestCounts[p.id] || 0,
-    }))
-  );
+    }));
+    res.json({
+      metadata: hexGeoJson.metadata,
+      perimetros: perimetersGeoJson,
+      clima: climateData,
+      diario_oficial: gazetteData,
+      patrimonio: heritageGeoJson,
+      imoveis: enrichedProps,
+      reportes: allReports,
+      categorias: CATEGORY_LABELS,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.post('/api/properties/:id/interest', (req, res) => {
-  const { id } = req.params;
-  const prop = propertiesList.find((p) => p.id === id);
-  if (!prop) return res.status(404).json({ error: 'Imóvel não encontrado.' });
+app.post('/api/match', async (req, res) => {
+  try {
+    const params = req.body || {};
+    const poloFilter = params.polo || 'todos';
+    const [allReports, interestCounts] = await Promise.all([getAllReports(), getInterestCounts()]);
+    const enrichedProps = propertiesList.map((p) => ({
+      ...p,
+      interessados: interestCounts[p.id] || 0,
+    }));
 
-  const { nome, contato, perfil = 'empresa', uso_compartilhado = false, mensagem = '' } = req.body || {};
-  const cleanNome = String(nome || '').trim();
-  const cleanContato = String(contato || '').trim();
-  const cleanMsg = String(mensagem || '').trim().slice(0, 400);
+    const scoredFeatures = hexGeoJson.features
+      .filter((f) => poloFilter === 'todos' || f.properties.polo === poloFilter)
+      .map((f) => ({
+        ...f,
+        properties: scoreHexagon(f.properties, params, allReports, enrichedProps),
+      }));
 
-  if (cleanNome.length < 2 || cleanContato.length < 3) {
-    return res.status(400).json({ error: 'Informe um nome e contato válidos para registrar interesse.' });
+    // Ordena por match_score decrescente e seleciona Top 3 de bairros distintos (para diversidade útil)
+    const sorted = [...scoredFeatures].sort(
+      (a, b) => b.properties.match_score - a.properties.match_score
+    );
+    const top3 = [];
+    const seenBairros = new Set();
+    for (const feat of sorted) {
+      if (!seenBairros.has(feat.properties.bairro)) {
+        seenBairros.add(feat.properties.bairro);
+        const imoveisDoLocal = enrichedProps.filter(
+          (im) => im.bairro === feat.properties.bairro
+        );
+        top3.push({
+          ...feat.properties,
+          imoveis: imoveisDoLocal,
+        });
+      }
+      if (top3.length === 3) break;
+    }
+
+    res.json({
+      params,
+      geojson: {
+        type: 'FeatureCollection',
+        features: scoredFeatures,
+      },
+      top3,
+      total_areas: scoredFeatures.length,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
-
-  const stmt = db.prepare(`
-    INSERT INTO interests (property_id, nome, contato, perfil, uso_compartilhado, mensagem)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-  const info = stmt.run(id, cleanNome.slice(0, 100), cleanContato.slice(0, 120), perfil, uso_compartilhado ? 1 : 0, cleanMsg);
-  const count = db.prepare('SELECT COUNT(*) as c FROM interests WHERE property_id = ?').get(id).c;
-
-  res.status(201).json({
-    ok: true,
-    id: Number(info.lastInsertRowid),
-    property_id: id,
-    interessados: count,
-    message: 'Interesse registrado! O proprietário/corretor local será conectado mantendo prioridade comunitária.',
-  });
 });
 
-app.get('/api/reports', (_req, res) => {
-  res.json(getAllReports());
+app.get('/api/properties', async (_req, res) => {
+  try {
+    const interestCounts = await getInterestCounts();
+    res.json(
+      propertiesList.map((p) => ({
+        ...p,
+        interessados: interestCounts[p.id] || 0,
+      }))
+    );
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.post('/api/reports', (req, res) => {
-  const { tipo, lat, lon, titulo, descricao, estado_imovel = null, autor = 'Morador local' } = req.body || {};
-  const allowedTipos = ['imovel_ocioso', 'lote_vazio', 'apartamento_vazio', 'carencia', 'problema'];
-  if (!tipo || !allowedTipos.includes(tipo)) {
-    return res.status(400).json({ error: 'Tipo de reporte inválido.' });
-  }
-  const numLat = Number(lat);
-  const numLon = Number(lon);
-  if (typeof lat !== 'number' || typeof lon !== 'number' || !Number.isFinite(numLat) || !Number.isFinite(numLon)) {
-    return res.status(400).json({ error: 'Coordenadas (lat, lon) numéricas são obrigatórias.' });
-  }
-  // Valida que o ponto está na região metropolitana de Goiânia
-  if (numLat < -16.88 || numLat > -16.45 || numLon < -49.50 || numLon > -49.05) {
-    return res.status(400).json({ error: 'As coordenadas devem estar dentro da área urbana de Goiânia.' });
-  }
+app.post('/api/properties/:id/interest', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const prop = propertiesList.find((p) => p.id === id);
+    if (!prop) return res.status(404).json({ error: 'Imóvel não encontrado.' });
 
-  const cleanTitulo = String(titulo || '').trim();
-  const cleanDesc = String(descricao || '').trim();
-  if (cleanTitulo.length < 3 || cleanDesc.length < 5) {
-    return res.status(400).json({ error: 'Informe um título (mín. 3 caracteres) e uma descrição (mín. 5 caracteres).' });
+    const { nome, contato, perfil = 'empresa', uso_compartilhado = false, mensagem = '' } = req.body || {};
+    const cleanNome = String(nome || '').trim();
+    const cleanContato = String(contato || '').trim();
+    const cleanMsg = String(mensagem || '').trim().slice(0, 400);
+
+    if (cleanNome.length < 2 || cleanContato.length < 3) {
+      return res.status(400).json({ error: 'Informe um nome e contato válidos para registrar interesse.' });
+    }
+
+    const result = await insertInterest({
+      property_id: id,
+      nome: cleanNome.slice(0, 100),
+      contato: cleanContato.slice(0, 120),
+      perfil: perfil === 'cidadao' ? 'cidadao' : 'empresa',
+      uso_compartilhado: Boolean(uso_compartilhado),
+      mensagem: cleanMsg,
+    });
+
+    res.status(201).json({
+      ok: true,
+      id: result.id,
+      property_id: id,
+      interessados: result.count,
+      message: 'Interesse registrado! O proprietário/corretor local será conectado mantendo prioridade comunitária.',
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
-
-  const nearest = findNearestHex(numLat, numLon);
-  const bairro = req.body.bairro || (nearest ? nearest.bairro : 'Centro Universitário');
-  const polo = req.body.polo || (nearest ? nearest.polo : 'Fase 01');
-
-  const stmt = db.prepare(`
-    INSERT INTO reports (tipo, bairro, polo, lat, lon, titulo, descricao, estado_imovel, autor, confirmacoes, status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'Não verificado')
-  `);
-  const info = stmt.run(
-    tipo,
-    bairro,
-    polo,
-    numLat,
-    numLon,
-    cleanTitulo.slice(0, 140),
-    cleanDesc.slice(0, 600),
-    estado_imovel,
-    (String(autor || '').trim() || 'Morador local').slice(0, 80)
-  );
-
-  const created = db.prepare('SELECT * FROM reports WHERE id = ?').get(Number(info.lastInsertRowid));
-  res.status(201).json(created);
 });
 
-app.post('/api/reports/:id/confirm', (req, res) => {
-  const id = Number(req.params.id);
-  const existing = db.prepare('SELECT * FROM reports WHERE id = ?').get(id);
-  if (!existing) return res.status(404).json({ error: 'Reporte não encontrado.' });
+app.get('/api/reports', async (_req, res) => {
+  try {
+    res.json(await getAllReports());
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
-  const newCount = existing.confirmacoes + 1;
-  const newStatus = newCount >= 3 ? 'Verificado' : existing.status;
-  db.prepare('UPDATE reports SET confirmacoes = ?, status = ? WHERE id = ?').run(newCount, newStatus, id);
-  const updated = db.prepare('SELECT * FROM reports WHERE id = ?').get(id);
-  res.json(updated);
+app.post('/api/reports', async (req, res) => {
+  try {
+    const { tipo, lat, lon, titulo, descricao, estado_imovel = null, autor = 'Morador local' } = req.body || {};
+    const allowedTipos = ['imovel_ocioso', 'lote_vazio', 'apartamento_vazio', 'carencia', 'problema'];
+    if (!tipo || !allowedTipos.includes(tipo)) {
+      return res.status(400).json({ error: 'Tipo de reporte inválido.' });
+    }
+    const numLat = Number(lat);
+    const numLon = Number(lon);
+    if (typeof lat !== 'number' || typeof lon !== 'number' || !Number.isFinite(numLat) || !Number.isFinite(numLon)) {
+      return res.status(400).json({ error: 'Coordenadas (lat, lon) numéricas são obrigatórias.' });
+    }
+    // Valida que o ponto está na região metropolitana de Goiânia
+    if (numLat < -16.88 || numLat > -16.45 || numLon < -49.50 || numLon > -49.05) {
+      return res.status(400).json({ error: 'As coordenadas devem estar dentro da área urbana de Goiânia.' });
+    }
+
+    const cleanTitulo = String(titulo || '').trim();
+    const cleanDesc = String(descricao || '').trim();
+    if (cleanTitulo.length < 3 || cleanDesc.length < 5) {
+      return res.status(400).json({ error: 'Informe um título (mín. 3 caracteres) e uma descrição (mín. 5 caracteres).' });
+    }
+
+    const nearest = findNearestHex(numLat, numLon);
+    const bairro = req.body.bairro || (nearest ? nearest.bairro : 'Centro Universitário');
+    const polo = req.body.polo || (nearest ? nearest.polo : 'Fase 01');
+
+    const created = await insertReport({
+      tipo,
+      bairro,
+      polo,
+      lat: numLat,
+      lon: numLon,
+      titulo: cleanTitulo.slice(0, 140),
+      descricao: cleanDesc.slice(0, 600),
+      estado_imovel,
+      autor: (String(autor || '').trim() || 'Morador local').slice(0, 80),
+      confirmacoes: 1,
+      status: 'Não verificado',
+    });
+
+    res.status(201).json(created);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/reports/:id/confirm', async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(404).json({ error: 'Reporte não encontrado.' });
+    }
+    const updated = await confirmReportById(id);
+    if (!updated) return res.status(404).json({ error: 'Reporte não encontrado.' });
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Proxy seguro para BrasilAPI CEP v2 (testado ✅)
