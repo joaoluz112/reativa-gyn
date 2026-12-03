@@ -2,6 +2,11 @@
   {
     "id": "imv-101",
     "categoria_imovel": "comercial",
+    "vocacoes_uso": [
+      "empreender",
+      "trabalhar",
+      "consumir"
+    ],
     "titulo": "Sobrado Misto na Borda da Praça Universitária",
     "endereco": "Rua 227-A / Entorno Praça Universitária (Fase 01)",
     "tipo": "Uso Misto (Coworking + Café)",
@@ -42,6 +47,10 @@
   {
     "id": "apt-101",
     "categoria_imovel": "apartamento_vazio",
+    "vocacoes_uso": [
+      "morar",
+      "trabalhar"
+    ],
     "titulo": "Apartamento 2Q Desocupado — Eixo PUC / Rua 240",
     "endereco": "Edifício residencial próximo à Rua 240 (Fase 01)",
     "tipo": "Apartamento Vazio (Moradia / Coliving)",
@@ -80,6 +89,10 @@
   {
     "id": "lot-101",
     "categoria_imovel": "lote_vazio",
+    "vocacoes_uso": [
+      "empreender",
+      "consumir"
+    ],
     "titulo": "Lote Urbano Subutilizado — Entorno Estádio OBA / Praça da Bíblia",
     "endereco": "Rua 256 / Proximidades do Terminal Praça da Bíblia (Fase 01)",
     "tipo": "Lote Vazio / Parque Modular",
@@ -120,6 +133,11 @@
   {
     "id": "imv-102",
     "categoria_imovel": "comercial",
+    "vocacoes_uso": [
+      "empreender",
+      "trabalhar",
+      "consumir"
+    ],
     "titulo": "Térreo Comercial Próximo ao Hospital das Clínicas UFG",
     "endereco": "1ª Avenida / Entorno HC-UFG (Fase 01)",
     "tipo": "Loja de Rua com Fachada Ativa",
@@ -160,6 +178,10 @@
   {
     "id": "apt-102",
     "categoria_imovel": "apartamento_vazio",
+    "vocacoes_uso": [
+      "morar",
+      "trabalhar"
+    ],
     "titulo": "Apartamento Clássico Art Déco — Setor Central (Av. Goiás / Rua 8)",
     "endereco": "Entorno da Av. Goiás e Rua do Lazer (Distrito Ampliado)",
     "tipo": "Apartamento Vazio (Retrofit Habitacional)",
@@ -198,6 +220,10 @@
   {
     "id": "lot-102",
     "categoria_imovel": "lote_vazio",
+    "vocacoes_uso": [
+      "empreender",
+      "consumir"
+    ],
     "titulo": "Estacionamento de Superfície Subutilizado — Setor Central",
     "endereco": "Entre Av. Araguaia e Rua 4, Setor Central (Distrito Ampliado)",
     "tipo": "Lote Vazio / Estacionamento Subutilizado",
@@ -225,7 +251,7 @@
       "restaurante",
       "cafeteria",
       "padaria",
-      "coworking"
+      "cultura"
     ],
     "incentivo_nota": "Proximidade do acervo Art Déco (IPHAN): módulos reversíveis simplificam aprovação.",
     "fonte": "Colaborativo",
@@ -238,9 +264,13 @@
   {
     "id": "imv-103",
     "categoria_imovel": "comercial",
+    "vocacoes_uso": [
+      "trabalhar",
+      "empreender"
+    ],
     "titulo": "Galpão Criativo — Borda Marginal Botafogo / Rua 10",
     "endereco": "Corredor Rua 10 próximo à Marginal Botafogo (Distrito Ampliado)",
-    "tipo": "Galpão para Hub Coletivo",
+    "tipo": "Galpão para Hub Coletivo & Estúdios",
     "tempo_vacancia": "2 anos fechado",
     "area_m2": 340,
     "aluguel_mensal": 4200,
@@ -278,6 +308,9 @@
   {
     "id": "apt-103",
     "categoria_imovel": "apartamento_vazio",
+    "vocacoes_uso": [
+      "morar"
+    ],
     "titulo": "Kitnets / Studio Vazio — Corredor Av. Anhanguera / Rua 227",
     "endereco": "Próximo à Av. Anhanguera e Rua 227 (Distrito Norte)",
     "tipo": "Apartamento Vazio (Estudantil)",
@@ -315,6 +348,10 @@
   {
     "id": "lot-103",
     "categoria_imovel": "lote_vazio",
+    "vocacoes_uso": [
+      "empreender",
+      "consumir"
+    ],
     "titulo": "Terreno de Esquina Vago — Eixo Av. Paranaíba / Setor Central",
     "endereco": "Av. Paranaíba próximo ao Centro de Convenções (Distrito Ampliado)",
     "tipo": "Lote Vazio",
@@ -349,6 +386,92 @@
     "lat": -16.6712,
     "lon": -49.2546,
     "h3_id": "cu_h11_089",
+    "bairro": "Distrito Centro · Av. Goiás / Art Déco",
+    "polo": "Perímetro Ampliado"
+  },
+  {
+    "id": "imv-104",
+    "categoria_imovel": "comercial",
+    "vocacoes_uso": [
+      "trabalhar",
+      "empreender"
+    ],
+    "titulo": "Andar Corporativo Compartilhado — Av. Paranaíba / Centro de Convenções",
+    "endereco": "Av. Paranaíba, Setor Central (Distrito Ampliado)",
+    "tipo": "Coworking & Salas de Pesquisa",
+    "tempo_vacancia": "16 meses subutilizado",
+    "area_m2": 220,
+    "aluguel_mensal": 3400,
+    "selo_conservacao": "Pronto para uso",
+    "selo_nivel": "verde",
+    "selo_regularizacao": "Regular",
+    "custo_retrofit_m2": "R$ 0 (infraestrutura de rede pronta)",
+    "prazo_adequacao": "Imediato",
+    "checklist": {
+      "telhado": true,
+      "eletrica": true,
+      "hidraulica": true,
+      "piso": true,
+      "acessibilidade": true,
+      "fachada": true
+    },
+    "compartilhavel": true,
+    "modulos_totais": 6,
+    "modulos_livres": 4,
+    "valor_por_modulo": 620,
+    "usos_sugeridos": [
+      "coworking",
+      "clinica",
+      "grafica"
+    ],
+    "incentivo_nota": "Estações individuais e salas para equipes remotas, startups e pesquisadores a 4 min do Eixo Anhanguera.",
+    "fonte": "Colaborativo",
+    "lat": -16.6721,
+    "lon": -49.2537,
+    "h3_id": "cu_h11_111",
+    "bairro": "Distrito Centro · Marginal Botafogo / Rua 10",
+    "polo": "Perímetro Ampliado"
+  },
+  {
+    "id": "imv-105",
+    "categoria_imovel": "comercial",
+    "vocacoes_uso": [
+      "consumir",
+      "empreender"
+    ],
+    "titulo": "Espaço Cultural & Gastronômico — Rua do Lazer (Rua 8)",
+    "endereco": "Rua 8 entre Av. Goiás e Av. Tocantins, Setor Central",
+    "tipo": "Galeria Aberta / Café & Cultura",
+    "tempo_vacancia": "11 meses fechado",
+    "area_m2": 145,
+    "aluguel_mensal": 2800,
+    "selo_conservacao": "Retrofit leve",
+    "selo_nivel": "amarelo",
+    "selo_regularizacao": "Regular",
+    "custo_retrofit_m2": "R$ 120 a R$ 180/m² (iluminação e fachada ativa)",
+    "prazo_adequacao": "2 a 3 semanas",
+    "checklist": {
+      "telhado": true,
+      "eletrica": true,
+      "hidraulica": true,
+      "piso": true,
+      "acessibilidade": false,
+      "fachada": true
+    },
+    "compartilhavel": true,
+    "modulos_totais": 3,
+    "modulos_livres": 2,
+    "valor_por_modulo": 980,
+    "usos_sugeridos": [
+      "cafeteria",
+      "restaurante",
+      "cultura"
+    ],
+    "incentivo_nota": "Calçadão de pedestres histórico com alto potencial para eventos diurnos/noturnos, feiras e gastronomia.",
+    "fonte": "Colaborativo",
+    "lat": -16.6765,
+    "lon": -49.2565,
+    "h3_id": "cu_h11_046",
     "bairro": "Distrito Centro · Av. Goiás / Art Déco",
     "polo": "Perímetro Ampliado"
   }

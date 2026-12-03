@@ -132,8 +132,21 @@ const CATEGORY_LABELS = {
   clinica: 'Clínica / Consultório',
   coworking: 'Coworking / Escritório',
   grafica: 'Gráfica / Papelaria',
+  cultura: 'Cultura / Lazer / Eventos',
   moradia: 'Moradia / Qualidade de Vida',
+  coliving: 'Coliving Estudantil / Compartilhado',
+  trabalho_hibrido: 'Escritório Híbrido / Salas Compartilhadas',
+  consumo_gastronomia: 'Gastronomia & Cafés',
+  consumo_cultura: 'Cultura, Lazer & Feiras',
+  consumo_servicos: 'Serviços & Compras do Dia a Dia',
 };
+
+function normalizeProfile(perfil) {
+  if (perfil === 'empresa') return 'empreender';
+  if (perfil === 'cidadao') return 'morar';
+  if (['morar', 'empreender', 'trabalhar', 'consumir'].includes(perfil)) return perfil;
+  return 'empreender';
+}
 
 async function getAllReports() {
   if (supabase) {
@@ -257,7 +270,7 @@ async function insertInterest(payload) {
 
 function scoreHexagon(props, params, allReports, allProps) {
   const {
-    perfil = 'empresa',
+    perfil: rawPerfil = 'empreender',
     categoria = 'padaria',
     turno = 'dia',
     orcamento = 3500,
@@ -266,6 +279,14 @@ function scoreHexagon(props, params, allReports, allProps) {
     deslocamento = 'onibus',
     tipo_espaco = 'todos',
   } = params;
+
+  const perfil = normalizeProfile(rawPerfil);
+  const vocacoes = props.perfil_vocacoes || {
+    morar: 0.55,
+    empreender: 0.65,
+    trabalhar: 0.55,
+    consumir: 0.50,
+  };
 
   // Relatos colaborativos próximos (até 380m — escala micro-urbana do Distrito de Inovação)
   const nearbyReports = allReports.filter(
@@ -293,7 +314,10 @@ function scoreHexagon(props, params, allReports, allProps) {
   const lotesVaziosCount = lotesCurados + lotesReportados.length;
   const aptosVaziosCount = aptosCurados + aptosReportados.length;
 
-  const hasAffordableProp = propsNoBairro.some(
+  const matchingProfileProps = propsNoBairro.filter(
+    (im) => !im.vocacoes_uso || im.vocacoes_uso.includes(perfil)
+  );
+  const hasAffordableProp = (matchingProfileProps.length ? matchingProfileProps : propsNoBairro).some(
     (im) => im.aluguel_mensal <= orcamento || (im.compartilhavel && im.valor_por_modulo <= orcamento)
   );
   const hasReadyProp = propsNoBairro.some((im) => im.selo_nivel === 'verde' || im.selo_nivel === 'amarelo');
@@ -336,62 +360,134 @@ function scoreHexagon(props, params, allReports, allProps) {
     (props.poi_por_categoria.farmacia || 0) +
     (props.poi_por_categoria.padaria || 0) +
     (props.poi_por_categoria.clinica || 0);
+  const polosTrabalhoCount =
+    (props.poi_por_categoria.coworking || 0) +
+    (props.poi_por_categoria.clinica || 0) +
+    (props.poi_por_categoria.grafica || 0);
+  const opcoesConsumoCount =
+    (props.poi_por_categoria.restaurante || 0) +
+    (props.poi_por_categoria.cafeteria || 0) +
+    (props.poi_por_categoria.cultura || 0) +
+    (props.poi_por_categoria.mercado || 0);
 
-  if (perfil === 'cidadao') {
-    const servicosEssenciais = Math.min(1.0, servicosEssenciaisCount / 8);
-    const lacunaAtuacao =
-      categoria && categoria !== 'moradia'
-        ? props.lacuna_por_categoria[categoria] ?? 0.55
-        : servicosEssenciais;
+  if (perfil === 'morar') {
+    const servicosEssenciais = Math.min(1.0, servicosEssenciaisCount / 4);
+    const colivingBonus = categoria === 'coliving' && props.polo === 'Fase 01' ? 0.06 : 0;
 
-    let wAcesso = 0.28,
-      wServ = 0.24,
-      wCusto = 0.20,
-      wConf = 0.18,
-      wPront = 0.10;
+    let wVoc = 0.28,
+      wAcesso = 0.22,
+      wServ = 0.18,
+      wCusto = 0.16,
+      wConf = 0.16;
     if (prioridade === 'seguranca') {
-      wConf = 0.34;
-      wAcesso = 0.20;
+      wConf = 0.32;
+      wAcesso = 0.16;
     } else if (prioridade === 'acesso') {
-      wAcesso = 0.38;
-      wCusto = 0.14;
+      wAcesso = 0.34;
+      wCusto = 0.10;
     } else if (prioridade === 'custo') {
-      wCusto = 0.36;
-      wServ = 0.16;
+      wCusto = 0.32;
+      wServ = 0.12;
     }
 
     rawScore =
+      wVoc * vocacoes.morar +
       wAcesso * acesso +
-      wServ * lacunaAtuacao +
+      wServ * servicosEssenciais +
       wCusto * custoScore +
       wConf * confianca +
-      wPront * prontidao;
+      colivingBonus +
+      0.06 * prontidao;
+  } else if (perfil === 'trabalhar') {
+    const polosScore = Math.min(1.0, polosTrabalhoCount / 3);
+    const catBonus =
+      categoria === 'clinica'
+        ? Math.min(0.12, (props.poi_por_categoria.clinica || 0) * 0.06)
+        : categoria === 'coworking' || categoria === 'trabalho_hibrido'
+          ? Math.min(0.12, (props.poi_por_categoria.coworking || 0) * 0.05)
+          : 0.04;
+
+    let wVoc = 0.32,
+      wAcesso = 0.24,
+      wPolos = 0.18,
+      wPront = 0.14,
+      wConf = 0.12;
+    if (prioridade === 'seguranca') {
+      wConf = 0.28;
+      wPolos = 0.12;
+    } else if (prioridade === 'acesso') {
+      wAcesso = 0.36;
+      wPront = 0.08;
+    } else if (prioridade === 'custo') {
+      wPront = 0.22;
+      rawScore += 0.12 * custoScore;
+    }
+
+    rawScore +=
+      wVoc * vocacoes.trabalhar +
+      wAcesso * acesso +
+      wPolos * polosScore +
+      wPront * prontidao +
+      wConf * confianca +
+      catBonus;
+  } else if (perfil === 'consumir') {
+    const consumoDensidade = Math.min(1.0, (opcoesConsumoCount + props.areas_verdes_osm) / 5);
+    const focoBonus =
+      categoria === 'consumo_cultura'
+        ? Math.min(0.15, ((props.poi_por_categoria.cultura || 0) + props.areas_verdes_osm) * 0.04)
+        : categoria === 'consumo_gastronomia'
+          ? Math.min(0.15, ((props.poi_por_categoria.restaurante || 0) + (props.poi_por_categoria.cafeteria || 0)) * 0.05)
+          : Math.min(0.12, servicosEssenciaisCount * 0.04);
+
+    let wVoc = 0.34,
+      wConsumo = 0.24,
+      wFluxo = 0.20,
+      wConf = 0.14,
+      wAcesso = 0.08;
+    if (prioridade === 'seguranca') {
+      wConf = 0.28;
+      wFluxo = 0.14;
+    } else if (prioridade === 'acesso') {
+      wAcesso = 0.24;
+      wConsumo = 0.18;
+    } else if (prioridade === 'custo') {
+      rawScore += 0.10 * custoScore;
+    }
+
+    rawScore +=
+      wVoc * vocacoes.consumir +
+      wConsumo * consumoDensidade +
+      wFluxo * fluxoTurno +
+      wConf * confianca +
+      wAcesso * acesso +
+      focoBonus;
   } else {
-    // Perfil Empresa
+    // Perfil Empreender
     const baseLacuna = props.lacuna_por_categoria[categoria] ?? 0.6;
-    // Bônus colaborativo se moradores reportaram carência no local
     const collabBoost = carenciasProximas.length > 0 ? 0.08 : 0;
     const lacuna = Math.min(1.0, baseLacuna + collabBoost);
 
-    let wLac = 0.36,
-      wFluxo = 0.20,
-      wAcesso = 0.15,
-      wPront = 0.15,
-      wConf = 0.14;
+    let wLac = 0.30,
+      wVoc = 0.16,
+      wFluxo = 0.18,
+      wAcesso = 0.13,
+      wPront = 0.13,
+      wConf = 0.10;
     if (prioridade === 'seguranca') {
-      wConf = 0.30;
-      wLac = 0.26;
+      wConf = 0.26;
+      wLac = 0.22;
     } else if (prioridade === 'acesso') {
-      wAcesso = 0.30;
-      wFluxo = 0.16;
+      wAcesso = 0.28;
+      wFluxo = 0.14;
     } else if (prioridade === 'custo') {
-      wPront = 0.24;
-      wLac = 0.28;
+      wPront = 0.20;
+      wLac = 0.24;
       rawScore += 0.08 * custoScore;
     }
 
     rawScore +=
       wLac * lacuna +
+      wVoc * vocacoes.empreender +
       wFluxo * fluxoTurno +
       wAcesso * acesso +
       wPront * prontidao +
@@ -413,7 +509,7 @@ function scoreHexagon(props, params, allReports, allProps) {
   if (isLocal) {
     ajusteAntiGentrificacao = 5;
     score = Math.min(99, score + ajusteAntiGentrificacao);
-  } else if (alertaGentrificacao) {
+  } else if (alertaGentrificacao && perfil === 'empreender') {
     ajusteAntiGentrificacao = -6;
     score = Math.max(15, score + ajusteAntiGentrificacao);
   }
@@ -424,7 +520,7 @@ function scoreHexagon(props, params, allReports, allProps) {
   const catCount = props.poi_por_categoria[categoria] ?? 0;
   const catLabel = CATEGORY_LABELS[categoria] || categoria;
 
-  if (perfil === 'empresa' || categoria !== 'moradia') {
+  if (perfil === 'empreender') {
     if (catCount === 0) {
       pros.push({
         texto: `Alta lacuna de oferta: nenhum estabelecimento de ${catLabel} mapeado num raio de 220 m.`,
@@ -450,11 +546,39 @@ function scoreHexagon(props, params, allReports, allProps) {
         fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
     }
-  } else {
-    // Cidadão focado em moradia
-    if (servicosEssenciaisCount >= 4) {
+  } else if (perfil === 'trabalhar') {
+    if (polosTrabalhoCount >= 2) {
       pros.push({
-        texto: `Boa rede de conveniência a pé: ${servicosEssenciaisCount} serviços essenciais (mercados, farmácias, padarias e clínicas) em 220 m.`,
+        texto: `Ecossistema produtivo ativo: ${polosTrabalhoCount} polos de trabalho, saúde, pesquisa ou coworking num raio de 220 m.`,
+        origem: 'Oficial',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
+      });
+    } else {
+      contras.push({
+        texto: `Baixa concentração de coworkings/escritórios mapeados em 220 m (${polosTrabalhoCount}) — salas compartilhadas ampliam a oferta.`,
+        origem: 'Oficial',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
+      });
+    }
+  } else if (perfil === 'consumir') {
+    if (opcoesConsumoCount >= 3) {
+      pros.push({
+        texto: `Polo ativo de consumo e lazer: ${opcoesConsumoCount} opções entre cafés, gastronomia, cultura e mercados em 220 m.`,
+        origem: 'Oficial',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
+      });
+    } else {
+      contras.push({
+        texto: `Poucas opções de consumo e cultura mapeadas no raio imediato (${opcoesConsumoCount} em 220 m) — bom potencial para novos eventos.`,
+        origem: 'Oficial',
+        fonte: 'OpenStreetMap / Marcos TerritórIA',
+      });
+    }
+  } else {
+    // Perfil Morar
+    if (servicosEssenciaisCount >= 2) {
+      pros.push({
+        texto: `Boa rede de conveniência a pé: ${servicosEssenciaisCount} serviços essenciais (mercados, farmácias, padarias ou clínicas) em 220 m.`,
         origem: 'Oficial',
         fonte: 'OpenStreetMap / Marcos TerritórIA',
       });
@@ -585,6 +709,8 @@ function scoreHexagon(props, params, allReports, allProps) {
   return {
     ...props,
     match_score: score,
+    perfil_ativo: perfil,
+    vocacao_score: Math.round((vocacoes[perfil] ?? 0.5) * 100),
     alerta_gentrificacao: alertaGentrificacao,
     ajuste_anti_gentrificacao: ajusteAntiGentrificacao,
     fluxo_turno: Math.round(fluxoTurno * 100),
@@ -594,6 +720,8 @@ function scoreHexagon(props, params, allReports, allProps) {
     lacuna_selecionada: Math.round((props.lacuna_por_categoria[categoria] ?? 0.55) * 100),
     concorrentes_selecionados: catCount,
     servicos_essenciais_count: servicosEssenciaisCount,
+    polos_trabalho_count: polosTrabalhoCount,
+    opcoes_consumo_count: opcoesConsumoCount,
     pros: pros.slice(0, 4),
     contras: contras.slice(0, 4),
     reportes_proximos: nearbyReports,
@@ -726,11 +854,12 @@ app.post('/api/properties/:id/interest', async (req, res) => {
       return res.status(400).json({ error: 'Informe um nome e contato válidos para registrar interesse.' });
     }
 
+    const validProfiles = ['morar', 'empreender', 'trabalhar', 'consumir', 'empresa', 'cidadao'];
     const result = await insertInterest({
       property_id: id,
       nome: cleanNome.slice(0, 100),
       contato: cleanContato.slice(0, 120),
-      perfil: perfil === 'cidadao' ? 'cidadao' : 'empresa',
+      perfil: validProfiles.includes(perfil) ? perfil : 'empreender',
       uso_compartilhado: Boolean(uso_compartilhado),
       mensagem: cleanMsg,
     });
@@ -858,7 +987,14 @@ app.post('/api/explain', async (req, res) => {
   if (!hexagon) return res.status(400).json({ error: 'Dados do hexágono são obrigatórios.' });
 
   const catLabel = CATEGORY_LABELS[params.categoria] || params.categoria || 'atividade';
-  const perfilTxt = params.perfil === 'cidadao' ? 'Cidadão (moradia/atuação)' : `Empresa (${catLabel})`;
+  const normPerfil = normalizeProfile(params.perfil);
+  const perfilLabels = {
+    morar: `Morar (${catLabel})`,
+    empreender: `Empreender (${catLabel})`,
+    trabalhar: `Trabalhar (${catLabel})`,
+    consumir: `Consumir (${catLabel})`,
+  };
+  const perfilTxt = perfilLabels[normPerfil] || `Empreender (${catLabel})`;
 
   const buildLocalExplanation = () => {
     const pro1 = hexagon.pros?.[0]?.texto || `Infraestrutura já instalada (${hexagon.pontos_onibus} pontos de ônibus no entorno).`;

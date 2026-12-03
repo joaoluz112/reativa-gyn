@@ -28,7 +28,7 @@ create table if not exists public.interests (
   property_id text not null check (char_length(btrim(property_id)) >= 1),
   nome text not null check (char_length(btrim(nome)) >= 2),
   contato text not null check (char_length(btrim(contato)) >= 3),
-  perfil text not null default 'empresa' check (perfil in ('empresa', 'cidadao')),
+  perfil text not null default 'empreender' check (perfil in ('morar', 'empreender', 'trabalhar', 'consumir', 'empresa', 'cidadao')),
   uso_compartilhado boolean not null default false,
   mensagem text not null default '',
   created_at timestamptz not null default now()

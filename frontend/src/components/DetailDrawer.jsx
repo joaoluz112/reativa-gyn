@@ -258,6 +258,34 @@ export default function DetailDrawer({
               </p>
             </div>
 
+            {/* Vocações tratadas do setor (Morar / Empreender / Trabalhar / Consumir) */}
+            {hex.perfil_vocacoes && (
+              <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[#A3D1C6]/80 bg-white/80 p-2.5 text-center">
+                {[
+                  { id: 'morar', label: 'Morar' },
+                  { id: 'empreender', label: 'Empreender' },
+                  { id: 'trabalhar', label: 'Trabalhar' },
+                  { id: 'consumir', label: 'Consumir' },
+                ].map((v) => {
+                  const pct = Math.round((hex.perfil_vocacoes[v.id] || 0) * 100);
+                  const active = (hex.perfil_ativo || matchParams?.perfil) === v.id;
+                  return (
+                    <div
+                      key={v.id}
+                      className={`rounded-xl px-1 py-1.5 ${
+                        active ? 'bg-[#3D8D7A] text-[#FBFFF4]' : 'bg-[#FBFFF4] text-[#4A665E]'
+                      }`}
+                    >
+                      <div className="text-[10px] font-bold">{v.label}</div>
+                      <div className={`text-xs font-extrabold ${active ? 'text-[#B3D8A8]' : 'text-[#163029]'}`}>
+                        {pct}%
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             {/* Clean Prós */}
             <div>
               <h3 className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-[#3D8D7A]">
@@ -388,6 +416,11 @@ export default function DetailDrawer({
                           {catBadge.label}
                         </span>
                         <ReadinessBadge selo={prop.selo_conservacao} nivel={prop.selo_nivel} />
+                        {prop.vocacoes_uso?.includes(matchParams?.perfil) && (
+                          <span className="rounded-full bg-[#B3D8A8]/55 border border-[#3D8D7A]/30 px-2 py-0.5 text-[10px] font-bold text-[#163029] capitalize">
+                            Ideal p/ {matchParams.perfil}
+                          </span>
+                        )}
                         {prop.tempo_vacancia && (
                           <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                             {prop.tempo_vacancia}

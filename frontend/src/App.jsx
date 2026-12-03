@@ -7,6 +7,8 @@ import {
   PlusCircle,
   Briefcase,
   Home,
+  Laptop,
+  ShoppingBag,
   Sparkles,
   Users,
   ArrowRight,
@@ -22,28 +24,42 @@ import DetailDrawer from './components/DetailDrawer';
 import ReportModal from './components/ReportModal';
 import QrModal from './components/QrModal';
 
-const BUSINESS_CATEGORIES = [
-  { id: 'padaria', label: 'Padaria / Confeitaria' },
-  { id: 'lavanderia', label: 'Lavanderia' },
-  { id: 'cafeteria', label: 'Cafeteria / Lanches' },
-  { id: 'farmacia', label: 'Farmácia / Drogaria' },
-  { id: 'beleza', label: 'Salão de Beleza / Barbearia' },
-  { id: 'mercado', label: 'Minimercado / Hortifrúti' },
-  { id: 'restaurante', label: 'Restaurante / Bar' },
-  { id: 'coworking', label: 'Coworking / Escritório' },
-  { id: 'grafica', label: 'Gráfica / Papelaria' },
-  { id: 'academia', label: 'Academia / Estúdio' },
-  { id: 'clinica', label: 'Clínica / Consultório' },
+const PROFILE_MODES = [
+  { id: 'morar', label: 'Morar', Icon: Home, defaultCat: 'moradia', question: 'Que tipo de moradia você busca?' },
+  { id: 'empreender', label: 'Empreender', Icon: Briefcase, defaultCat: 'padaria', question: 'Qual atividade você quer abrir?' },
+  { id: 'trabalhar', label: 'Trabalhar', Icon: Laptop, defaultCat: 'coworking', question: 'Onde/como você quer trabalhar?' },
+  { id: 'consumir', label: 'Consumir', Icon: ShoppingBag, defaultCat: 'consumo_gastronomia', question: 'O que você quer aproveitar na região?' },
 ];
 
-const CITIZEN_CATEGORIES = [
-  { id: 'moradia', label: 'Moradia (Qualidade de vida)' },
-  { id: 'beleza', label: 'Morar + Atuar (Beleza)' },
-  { id: 'coworking', label: 'Morar + Home Office' },
-  { id: 'clinica', label: 'Morar + Consultório' },
-  { id: 'padaria', label: 'Morar + Gastronomia' },
-  { id: 'grafica', label: 'Morar + Serviços UFG' },
-];
+const CATEGORIES_BY_PROFILE = {
+  morar: [
+    { id: 'moradia', label: 'Moradia / Apartamento (Qualidade de vida)' },
+    { id: 'coliving', label: 'Coliving Estudantil / Compartilhado' },
+  ],
+  empreender: [
+    { id: 'padaria', label: 'Padaria / Confeitaria' },
+    { id: 'lavanderia', label: 'Lavanderia' },
+    { id: 'cafeteria', label: 'Cafeteria / Lanches' },
+    { id: 'farmacia', label: 'Farmácia / Drogaria' },
+    { id: 'beleza', label: 'Salão de Beleza / Barbearia' },
+    { id: 'mercado', label: 'Minimercado / Hortifrúti' },
+    { id: 'restaurante', label: 'Restaurante / Bar' },
+    { id: 'grafica', label: 'Gráfica / Papelaria' },
+    { id: 'academia', label: 'Academia / Estúdio' },
+    { id: 'clinica', label: 'Clínica / Consultório' },
+  ],
+  trabalhar: [
+    { id: 'coworking', label: 'Coworking / Mesa Compartilhada' },
+    { id: 'trabalho_hibrido', label: 'Escritório Híbrido / Equipe' },
+    { id: 'clinica', label: 'Consultório / Saúde' },
+    { id: 'grafica', label: 'Estúdio Criativo / Serviços' },
+  ],
+  consumir: [
+    { id: 'consumo_gastronomia', label: 'Gastronomia, Cafés & Bares' },
+    { id: 'consumo_cultura', label: 'Cultura, Lazer & Feiras' },
+    { id: 'consumo_servicos', label: 'Serviços & Compras do Dia a Dia' },
+  ],
+};
 
 export default function App() {
   const [overview, setOverview] = useState(null);
@@ -53,7 +69,7 @@ export default function App() {
   const [loadingMatch, setLoadingMatch] = useState(true);
 
   const [params, setParams] = useState({
-    perfil: 'empresa',
+    perfil: 'empreender',
     categoria: 'padaria',
     turno: 'dia',
     orcamento: 3500,
@@ -128,7 +144,7 @@ export default function App() {
   const applyPersona = (persona) => {
     if (persona === 'ana') {
       setParams({
-        perfil: 'empresa',
+        perfil: 'empreender',
         categoria: 'padaria',
         turno: 'dia',
         orcamento: 3600,
@@ -138,10 +154,10 @@ export default function App() {
         deslocamento: 'onibus',
         tipo_espaco: 'todos',
       });
-      showToast('Exemplo: Ana buscando ponto para padaria na Fase 01.');
+      showToast('Exemplo: Ana quer empreender com padaria na Fase 01.');
     } else if (persona === 'carlos') {
       setParams({
-        perfil: 'empresa',
+        perfil: 'empreender',
         categoria: 'lavanderia',
         turno: 'ambos',
         orcamento: 2200,
@@ -151,10 +167,10 @@ export default function App() {
         deslocamento: 'onibus',
         tipo_espaco: 'lote_vazio',
       });
-      showToast('Exemplo: Carlos buscando lote vazio modular na Fase 01 (Praça da Bíblia).');
+      showToast('Exemplo: Carlos busca lote vazio modular na Fase 01 (Praça da Bíblia).');
     } else if (persona === 'lucas') {
       setParams({
-        perfil: 'cidadao',
+        perfil: 'morar',
         categoria: 'moradia',
         turno: 'ambos',
         orcamento: 1800,
@@ -164,7 +180,33 @@ export default function App() {
         deslocamento: 'onibus',
         tipo_espaco: 'apartamento_vazio',
       });
-      showToast('Exemplo: Lucas buscando apartamento vazio no Setor Central (Distrito Ampliado).');
+      showToast('Exemplo: Lucas busca apartamento vazio para morar no Centro.');
+    } else if (persona === 'marina') {
+      setParams({
+        perfil: 'trabalhar',
+        categoria: 'coworking',
+        turno: 'dia',
+        orcamento: 1600,
+        polo: 'todos',
+        prioridade: 'acesso',
+        isLocal: false,
+        deslocamento: 'onibus',
+        tipo_espaco: 'comercial',
+      });
+      showToast('Exemplo: Marina busca coworking ou sala compartilhada para trabalhar.');
+    } else if (persona === 'sofia') {
+      setParams({
+        perfil: 'consumir',
+        categoria: 'consumo_gastronomia',
+        turno: 'noite',
+        orcamento: 3500,
+        polo: 'todos',
+        prioridade: 'seguranca',
+        isLocal: false,
+        deslocamento: 'pe',
+        tipo_espaco: 'todos',
+      });
+      showToast('Exemplo: Sofia quer descobrir áreas ativas para gastronomia e cultura.');
     }
     setFiltersOpen(false);
   };
@@ -210,7 +252,8 @@ export default function App() {
     showToast(msg);
   };
 
-  const categoryOptions = params.perfil === 'empresa' ? BUSINESS_CATEGORIES : CITIZEN_CATEGORIES;
+  const activeMode = PROFILE_MODES.find((m) => m.id === params.perfil) || PROFILE_MODES[1];
+  const categoryOptions = CATEGORIES_BY_PROFILE[params.perfil] || CATEGORIES_BY_PROFILE.empreender;
   const turnoLabel = params.turno === 'noite' ? 'Noite' : params.turno === 'ambos' ? '24h' : 'Dia';
 
   return (
@@ -305,40 +348,39 @@ export default function App() {
         >
           {/* Step 1: Essential Controls Only */}
           <div className="border-b border-[#A3D1C6]/50 p-4 space-y-3.5">
-            {/* Simple 2-mode switch */}
-            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#A3D1C6]/25 p-1">
-              <button
-                type="button"
-                onClick={() =>
-                  setParams((p) => ({
-                    ...p,
-                    perfil: 'empresa',
-                    categoria: p.categoria === 'moradia' ? 'padaria' : p.categoria,
-                  }))
-                }
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
-                  params.perfil === 'empresa' ? 'bg-[#3D8D7A] text-[#FBFFF4]' : 'text-[#4A665E]'
-                }`}
-              >
-                <Briefcase className="h-3.5 w-3.5" />
-                Empreender
-              </button>
-              <button
-                type="button"
-                onClick={() => setParams((p) => ({ ...p, perfil: 'cidadao', categoria: 'moradia' }))}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
-                  params.perfil === 'cidadao' ? 'bg-[#3D8D7A] text-[#FBFFF4]' : 'text-[#4A665E]'
-                }`}
-              >
-                <Home className="h-3.5 w-3.5" />
-                Morar
-              </button>
+            {/* 4-Category Mode Grid: Morar, Empreender, Trabalhar, Consumir */}
+            <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#A3D1C6]/25 p-1.5">
+              {PROFILE_MODES.map(({ id, label, Icon, defaultCat }) => {
+                const active = params.perfil === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() =>
+                      setParams((p) => ({
+                        ...p,
+                        perfil: id,
+                        categoria: defaultCat,
+                        tipo_espaco: id === 'morar' ? 'apartamento_vazio' : p.tipo_espaco === 'apartamento_vazio' ? 'todos' : p.tipo_espaco,
+                      }))
+                    }
+                    className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
+                      active
+                        ? 'bg-[#3D8D7A] text-[#FBFFF4] shadow-xs'
+                        : 'text-[#4A665E] hover:bg-white/60 hover:text-[#163029]'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Control 1: Segment / Goal */}
             <div>
               <label className="mb-1 block text-xs font-bold text-[#163029]">
-                {params.perfil === 'empresa' ? 'Qual atividade você quer abrir?' : 'O que você procura?'}
+                {activeMode.question}
               </label>
               <select
                 value={params.categoria}
@@ -467,8 +509,8 @@ export default function App() {
                     </select>
                   </div>
 
-                  {/* Deslocamento (Cidadão) */}
-                  {params.perfil === 'cidadao' && (
+                  {/* Deslocamento (Morar / Trabalhar / Consumir) */}
+                  {params.perfil !== 'empreender' && (
                     <div>
                       <label className="mb-1 block font-bold">Como você se desloca?</label>
                       <div className="grid grid-cols-3 gap-1">
@@ -514,9 +556,11 @@ export default function App() {
                       Exemplos rápidos
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      <button type="button" onClick={() => applyPersona('ana')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Ana · Padaria</button>
+                      <button type="button" onClick={() => applyPersona('ana')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Ana · Empreender</button>
+                      <button type="button" onClick={() => applyPersona('lucas')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Lucas · Morar</button>
+                      <button type="button" onClick={() => applyPersona('marina')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Marina · Trabalhar</button>
+                      <button type="button" onClick={() => applyPersona('sofia')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Sofia · Consumir</button>
                       <button type="button" onClick={() => applyPersona('carlos')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Carlos · Lote Fase 01</button>
-                      <button type="button" onClick={() => applyPersona('lucas')} className="rounded-full border border-[#A3D1C6] bg-[#FBFFF4] px-2.5 py-1 text-[11px] font-semibold hover:border-[#3D8D7A]">Lucas · Apto Centro</button>
                     </div>
                   </div>
                 </div>
@@ -573,9 +617,14 @@ export default function App() {
 
                     <div className="mt-2 flex items-center justify-between text-[11px] text-[#4A665E]">
                       <span className="truncate">
-                        {emptySummary || (params.perfil === 'cidadao' && params.categoria === 'moradia'
-                          ? `${item.servicos_essenciais_count ?? 0} serviços`
-                          : `${item.concorrentes_selecionados} concorrente(s)`)}
+                        {emptySummary ||
+                          (params.perfil === 'morar'
+                            ? `${item.servicos_essenciais_count ?? 0} serviços`
+                            : params.perfil === 'trabalhar'
+                              ? `${item.polos_trabalho_count ?? 0} polos de trabalho`
+                              : params.perfil === 'consumir'
+                                ? `${item.opcoes_consumo_count ?? 0} opções lazer/cafés`
+                                : `${item.concorrentes_selecionados} concorrente(s)`)}
                         {' · '}
                         {item.pontos_onibus} ônibus · ~R$ {item.aluguel_m2_est}/m²
                       </span>

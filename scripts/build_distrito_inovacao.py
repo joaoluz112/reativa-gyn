@@ -79,6 +79,7 @@ CATEGORY_MAP = {
     "clinica": {"amenity": {"clinic", "doctors", "dentist", "hospital", "veterinary"}},
     "coworking": {"office": {"*"}, "amenity": {"coworking_space", "library"}},
     "grafica": {"shop": {"copyshop", "stationery", "books"}},
+    "cultura": {"amenity": {"theatre", "arts_centre", "cinema", "museum"}},
 }
 
 DAY_CATEGORIES = {"school", "university", "clinic", "doctors", "hospital", "bank", "office", "supermarket", "pharmacy", "fuel"}
@@ -86,26 +87,28 @@ NIGHT_CATEGORIES = {"restaurant", "bar", "pub", "fast_food", "cafe", "place_of_w
 
 # Marcos reais georreferenciados dentro da Figura 04 (usados para enriquecer/garantir precisão mesmo se Overpass estiver lento)
 REAL_LANDMARKS = [
-    {"lat": -16.6770, "lon": -49.2441, "name": "Praça Universitária", "raw_type": "park", "cats": [], "is_day": True, "is_night": True},
+    {"lat": -16.6770, "lon": -49.2441, "name": "Praça Universitária", "raw_type": "park", "cats": ["cultura"], "is_day": True, "is_night": True},
     {"lat": -16.6756, "lon": -49.2448, "name": "UFG Campus I (Colemar Natal e Silva)", "raw_type": "university", "cats": ["coworking"], "is_day": True, "is_night": True},
     {"lat": -16.6735, "lon": -49.2451, "name": "Hospital das Clínicas UFG / EBSERH", "raw_type": "hospital", "cats": ["clinica"], "is_day": True, "is_night": True},
     {"lat": -16.6769, "lon": -49.2468, "name": "Hospital Araújo Jorge", "raw_type": "hospital", "cats": ["clinica"], "is_day": True, "is_night": True},
     {"lat": -16.6784, "lon": -49.2453, "name": "PUC Goiás — Área I / III", "raw_type": "university", "cats": ["coworking"], "is_day": True, "is_night": True},
-    {"lat": -16.6791, "lon": -49.2428, "name": "PUC Goiás — Área II / Biblioteca", "raw_type": "university", "cats": ["coworking"], "is_day": True, "is_night": True},
-    {"lat": -16.6737, "lon": -49.2376, "name": "Estádio Onésio Brasileiro Alvarenga (OBA)", "raw_type": "stadium", "cats": ["academia"], "is_day": False, "is_night": True},
+    {"lat": -16.6791, "lon": -49.2428, "name": "PUC Goiás — Área II / Biblioteca", "raw_type": "university", "cats": ["coworking", "cultura"], "is_day": True, "is_night": True},
+    {"lat": -16.6737, "lon": -49.2376, "name": "Estádio Onésio Brasileiro Alvarenga (OBA)", "raw_type": "stadium", "cats": ["academia", "cultura"], "is_day": False, "is_night": True},
     {"lat": -16.6717, "lon": -49.2360, "name": "Terminal Praça da Bíblia (Eixo Anhanguera)", "raw_type": "bus_station", "cats": [], "is_day": True, "is_night": True},
     {"lat": -16.6721, "lon": -49.2344, "name": "Praça da Bíblia", "raw_type": "park", "cats": [], "is_day": True, "is_night": True},
     {"lat": -16.6749, "lon": -49.2582, "name": "Praça do Bandeirante (Av. Goiás x Anhanguera)", "raw_type": "bus_station", "cats": [], "is_day": True, "is_night": False},
-    {"lat": -16.6742, "lon": -49.2554, "name": "Teatro Goiânia (Art Déco)", "raw_type": "theatre", "cats": [], "is_day": False, "is_night": True},
+    {"lat": -16.6742, "lon": -49.2554, "name": "Teatro Goiânia (Art Déco)", "raw_type": "theatre", "cats": ["cultura"], "is_day": False, "is_night": True},
     {"lat": -16.6734, "lon": -49.2572, "name": "Mercado Central de Goiânia", "raw_type": "supermarket", "cats": ["mercado", "restaurante"], "is_day": True, "is_night": False},
-    {"lat": -16.6764, "lon": -49.2569, "name": "Rua do Lazer (Rua 8)", "raw_type": "restaurant", "cats": ["restaurante", "cafeteria"], "is_day": True, "is_night": True},
-    {"lat": -16.6780, "lon": -49.2545, "name": "Liceu de Goiânia (Patrimônio Art Déco)", "raw_type": "school", "cats": [], "is_day": True, "is_night": False},
-    {"lat": -16.6719, "lon": -49.2542, "name": "Centro de Convenções / Av. Paranaíba", "raw_type": "office", "cats": ["coworking"], "is_day": True, "is_night": False},
+    {"lat": -16.6764, "lon": -49.2569, "name": "Rua do Lazer (Rua 8)", "raw_type": "restaurant", "cats": ["restaurante", "cafeteria", "cultura"], "is_day": True, "is_night": True},
+    {"lat": -16.6780, "lon": -49.2545, "name": "Liceu de Goiânia (Patrimônio Art Déco)", "raw_type": "school", "cats": ["cultura"], "is_day": True, "is_night": False},
+    {"lat": -16.6719, "lon": -49.2542, "name": "Centro de Convenções / Av. Paranaíba", "raw_type": "office", "cats": ["coworking", "cultura"], "is_day": True, "is_night": False},
     {"lat": -16.6752, "lon": -49.2528, "name": "Corredor Comercial Av. Araguaia", "raw_type": "restaurant", "cats": ["restaurante", "farmacia"], "is_day": True, "is_night": False},
-    {"lat": -16.6759, "lon": -49.2422, "name": "Palácio da Cultura / Praça Universitária Leste", "raw_type": "arts_centre", "cats": ["cafeteria"], "is_day": True, "is_night": True},
+    {"lat": -16.6759, "lon": -49.2422, "name": "Palácio da Cultura / Praça Universitária Leste", "raw_type": "arts_centre", "cats": ["cafeteria", "cultura"], "is_day": True, "is_night": True},
     {"lat": -16.6748, "lon": -49.2412, "name": "Eixo Serviços Rua 227", "raw_type": "pharmacy", "cats": ["farmacia", "grafica"], "is_day": True, "is_night": False},
     {"lat": -16.6774, "lon": -49.2400, "name": "Comércio Universitário 10ª Avenida", "raw_type": "fast_food", "cats": ["restaurante", "mercado"], "is_day": True, "is_night": True},
     {"lat": -16.6728, "lon": -49.2485, "name": "Viaduto Av. Anhanguera / Marginal Botafogo", "raw_type": "bus_station", "cats": [], "is_day": True, "is_night": False},
+    {"lat": -16.6758, "lon": -49.2584, "name": "Cine Cultura / Praça Cívica Norte", "raw_type": "cinema", "cats": ["cultura", "cafeteria"], "is_day": True, "is_night": True},
+    {"lat": -16.6762, "lon": -49.2464, "name": "Hub Acadêmico / Saúde Rua 235", "raw_type": "office", "cats": ["coworking", "clinica"], "is_day": True, "is_night": False},
 ]
 
 
@@ -407,6 +410,53 @@ def main():
                     gap = demanda_base / (1.0 + cnt * 0.95)
                     lacunas[c] = round(min(1.0, max(0.18, gap * 0.82)), 2)
 
+                # Tratamento dos dados para as 4 categorias principais (Morar, Empreender, Trabalhar, Consumir)
+                servicos_morar = (
+                    cat_counts["mercado"] + cat_counts["farmacia"] + cat_counts["padaria"] + cat_counts["clinica"]
+                )
+                polos_trabalhar = cat_counts["coworking"] + cat_counts["clinica"] + cat_counts["grafica"]
+                opcoes_consumir = (
+                    cat_counts["restaurante"] + cat_counts["cafeteria"] + cat_counts["cultura"] + cat_counts["mercado"] + n_green
+                )
+
+                custo_acessivel = max(0.25, min(1.0, 1.0 - (sz["aluguel_m2"] - 28) / 22.0))
+                voc_morar = round(min(1.0, max(0.20,
+                    0.30 * conforto_termico +
+                    0.26 * acesso_transporte +
+                    0.22 * min(1.0, servicos_morar / 3.0) +
+                    0.22 * custo_acessivel
+                )), 2)
+
+                media_lacuna = sum(lacunas.values()) / max(1, len(lacunas))
+                voc_empreender = round(min(1.0, max(0.22,
+                    0.36 * media_lacuna +
+                    0.26 * ipa +
+                    0.22 * acesso_transporte +
+                    0.16 * fluxo_dia
+                )), 2)
+
+                voc_trabalhar = round(min(1.0, max(0.22,
+                    0.34 * min(1.0, (polos_trabalhar + day_pois * 0.4) / 3.2) +
+                    0.28 * acesso_transporte +
+                    0.20 * fluxo_dia +
+                    0.18 * estacionamento
+                )), 2)
+
+                voc_consumir = round(min(1.0, max(0.20,
+                    0.38 * min(1.0, opcoes_consumir / 4.0) +
+                    0.26 * ((fluxo_dia + fluxo_noite) / 2.0) +
+                    0.20 * iluminacao +
+                    0.16 * conforto_termico
+                )), 2)
+
+                vocacoes = {
+                    "morar": voc_morar,
+                    "empreender": voc_empreender,
+                    "trabalhar": voc_trabalhar,
+                    "consumir": voc_consumir,
+                }
+                vocacao_principal = max(vocacoes, key=vocacoes.get)
+
                 hex_features.append({
                     "type": "Feature",
                     "geometry": {"type": "Polygon", "coordinates": make_hexagon_coords(lat, lon, radius_m)},
@@ -428,6 +478,8 @@ def main():
                         "vias_lit_osm": n_lit,
                         "poi_por_categoria": cat_counts,
                         "lacuna_por_categoria": lacunas,
+                        "perfil_vocacoes": vocacoes,
+                        "vocacao_principal": vocacao_principal,
                         "fluxo_dia": fluxo_dia,
                         "fluxo_noite": fluxo_noite,
                         "iluminacao": iluminacao,
@@ -488,11 +540,13 @@ def main():
         best = min(hex_features, key=lambda f: (f["properties"]["lat"] - lat) ** 2 + (f["properties"]["lon"] - lon) ** 2)
         return best["properties"]
 
-    # 10 espaços curados 100% DENTRO da Figura 04 (Lotes Vazios, Apartamentos Vazios, Comerciais/Galpões)
+    # 11 espaços curados 100% DENTRO do Centro Universitário (Lotes Vazios, Apartamentos Vazios, Comerciais/Galpões)
+    # Todos tratados com vocacoes_uso entre: morar, empreender, trabalhar, consumir
     raw_imoveis = [
         {
             "id": "imv-101",
             "categoria_imovel": "comercial",
+            "vocacoes_uso": ["empreender", "trabalhar", "consumir"],
             "titulo": "Sobrado Misto na Borda da Praça Universitária",
             "endereco": "Rua 227-A / Entorno Praça Universitária (Fase 01)",
             "tipo": "Uso Misto (Coworking + Café)",
@@ -518,6 +572,7 @@ def main():
         {
             "id": "apt-101",
             "categoria_imovel": "apartamento_vazio",
+            "vocacoes_uso": ["morar", "trabalhar"],
             "titulo": "Apartamento 2Q Desocupado — Eixo PUC / Rua 240",
             "endereco": "Edifício residencial próximo à Rua 240 (Fase 01)",
             "tipo": "Apartamento Vazio (Moradia / Coliving)",
@@ -543,6 +598,7 @@ def main():
         {
             "id": "lot-101",
             "categoria_imovel": "lote_vazio",
+            "vocacoes_uso": ["empreender", "consumir"],
             "titulo": "Lote Urbano Subutilizado — Entorno Estádio OBA / Praça da Bíblia",
             "endereco": "Rua 256 / Proximidades do Terminal Praça da Bíblia (Fase 01)",
             "tipo": "Lote Vazio / Parque Modular",
@@ -568,6 +624,7 @@ def main():
         {
             "id": "imv-102",
             "categoria_imovel": "comercial",
+            "vocacoes_uso": ["empreender", "trabalhar", "consumir"],
             "titulo": "Térreo Comercial Próximo ao Hospital das Clínicas UFG",
             "endereco": "1ª Avenida / Entorno HC-UFG (Fase 01)",
             "tipo": "Loja de Rua com Fachada Ativa",
@@ -593,6 +650,7 @@ def main():
         {
             "id": "apt-102",
             "categoria_imovel": "apartamento_vazio",
+            "vocacoes_uso": ["morar", "trabalhar"],
             "titulo": "Apartamento Clássico Art Déco — Setor Central (Av. Goiás / Rua 8)",
             "endereco": "Entorno da Av. Goiás e Rua do Lazer (Distrito Ampliado)",
             "tipo": "Apartamento Vazio (Retrofit Habitacional)",
@@ -618,6 +676,7 @@ def main():
         {
             "id": "lot-102",
             "categoria_imovel": "lote_vazio",
+            "vocacoes_uso": ["empreender", "consumir"],
             "titulo": "Estacionamento de Superfície Subutilizado — Setor Central",
             "endereco": "Entre Av. Araguaia e Rua 4, Setor Central (Distrito Ampliado)",
             "tipo": "Lote Vazio / Estacionamento Subutilizado",
@@ -634,7 +693,7 @@ def main():
             "modulos_totais": 5,
             "modulos_livres": 4,
             "valor_por_modulo": 880,
-            "usos_sugeridos": ["restaurante", "cafeteria", "padaria", "coworking"],
+            "usos_sugeridos": ["restaurante", "cafeteria", "padaria", "cultura"],
             "incentivo_nota": "Proximidade do acervo Art Déco (IPHAN): módulos reversíveis simplificam aprovação.",
             "fonte": "Colaborativo",
             "lat": -16.6736,
@@ -643,9 +702,10 @@ def main():
         {
             "id": "imv-103",
             "categoria_imovel": "comercial",
+            "vocacoes_uso": ["trabalhar", "empreender"],
             "titulo": "Galpão Criativo — Borda Marginal Botafogo / Rua 10",
             "endereco": "Corredor Rua 10 próximo à Marginal Botafogo (Distrito Ampliado)",
-            "tipo": "Galpão para Hub Coletivo",
+            "tipo": "Galpão para Hub Coletivo & Estúdios",
             "tempo_vacancia": "2 anos fechado",
             "area_m2": 340,
             "aluguel_mensal": 4200,
@@ -668,6 +728,7 @@ def main():
         {
             "id": "apt-103",
             "categoria_imovel": "apartamento_vazio",
+            "vocacoes_uso": ["morar"],
             "titulo": "Kitnets / Studio Vazio — Corredor Av. Anhanguera / Rua 227",
             "endereco": "Próximo à Av. Anhanguera e Rua 227 (Distrito Norte)",
             "tipo": "Apartamento Vazio (Estudantil)",
@@ -693,6 +754,7 @@ def main():
         {
             "id": "lot-103",
             "categoria_imovel": "lote_vazio",
+            "vocacoes_uso": ["empreender", "consumir"],
             "titulo": "Terreno de Esquina Vago — Eixo Av. Paranaíba / Setor Central",
             "endereco": "Av. Paranaíba próximo ao Centro de Convenções (Distrito Ampliado)",
             "tipo": "Lote Vazio",
@@ -714,6 +776,58 @@ def main():
             "fonte": "Colaborativo",
             "lat": -16.6712,
             "lon": -49.2546,
+        },
+        {
+            "id": "imv-104",
+            "categoria_imovel": "comercial",
+            "vocacoes_uso": ["trabalhar", "empreender"],
+            "titulo": "Andar Corporativo Compartilhado — Av. Paranaíba / Centro de Convenções",
+            "endereco": "Av. Paranaíba, Setor Central (Distrito Ampliado)",
+            "tipo": "Coworking & Salas de Pesquisa",
+            "tempo_vacancia": "16 meses subutilizado",
+            "area_m2": 220,
+            "aluguel_mensal": 3400,
+            "selo_conservacao": "Pronto para uso",
+            "selo_nivel": "verde",
+            "selo_regularizacao": "Regular",
+            "custo_retrofit_m2": "R$ 0 (infraestrutura de rede pronta)",
+            "prazo_adequacao": "Imediato",
+            "checklist": {"telhado": True, "eletrica": True, "hidraulica": True, "piso": True, "acessibilidade": True, "fachada": True},
+            "compartilhavel": True,
+            "modulos_totais": 6,
+            "modulos_livres": 4,
+            "valor_por_modulo": 620,
+            "usos_sugeridos": ["coworking", "clinica", "grafica"],
+            "incentivo_nota": "Estações individuais e salas para equipes remotas, startups e pesquisadores a 4 min do Eixo Anhanguera.",
+            "fonte": "Colaborativo",
+            "lat": -16.6721,
+            "lon": -49.2537,
+        },
+        {
+            "id": "imv-105",
+            "categoria_imovel": "comercial",
+            "vocacoes_uso": ["consumir", "empreender"],
+            "titulo": "Espaço Cultural & Gastronômico — Rua do Lazer (Rua 8)",
+            "endereco": "Rua 8 entre Av. Goiás e Av. Tocantins, Setor Central",
+            "tipo": "Galeria Aberta / Café & Cultura",
+            "tempo_vacancia": "11 meses fechado",
+            "area_m2": 145,
+            "aluguel_mensal": 2800,
+            "selo_conservacao": "Retrofit leve",
+            "selo_nivel": "amarelo",
+            "selo_regularizacao": "Regular",
+            "custo_retrofit_m2": "R$ 120 a R$ 180/m² (iluminação e fachada ativa)",
+            "prazo_adequacao": "2 a 3 semanas",
+            "checklist": {"telhado": True, "eletrica": True, "hidraulica": True, "piso": True, "acessibilidade": False, "fachada": True},
+            "compartilhavel": True,
+            "modulos_totais": 3,
+            "modulos_livres": 2,
+            "valor_por_modulo": 980,
+            "usos_sugeridos": ["cafeteria", "restaurante", "cultura"],
+            "incentivo_nota": "Calçadão de pedestres histórico com alto potencial para eventos diurnos/noturnos, feiras e gastronomia.",
+            "fonte": "Colaborativo",
+            "lat": -16.6765,
+            "lon": -49.2565,
         },
     ]
 
